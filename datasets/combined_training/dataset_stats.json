@@ -1,0 +1,26 @@
+{
+  "train": {
+    "Healthy": 350,
+    "Citrus_Canker": 350,
+    "Rust": 350,
+    "Mosaic": 261
+  },
+  "validation": {
+    "Healthy": 100,
+    "Citrus_Canker": 100,
+    "Rust": 100,
+    "Mosaic": 74
+  },
+  "test": {
+    "Healthy": 50,
+    "Citrus_Canker": 50,
+    "Rust": 50,
+    "Mosaic": 38
+  },
+  "total": {
+    "Healthy": 500,
+    "Citrus_Canker": 500,
+    "Rust": 500,
+    "Mosaic": 373
+  }
+}
