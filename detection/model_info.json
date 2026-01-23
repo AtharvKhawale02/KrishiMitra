@@ -1,0 +1,95 @@
+{
+  "model_name": "Advanced Hybrid CNN+Transformer+Attention",
+  "model_type": "hybrid_cnn_transformer_attention",
+  "version": "2.0.0",
+  "created_date": "2026-01-18",
+  "architecture": {
+    "type": "Hybrid",
+    "components": [
+      "CNN Feature Extractor",
+      "Transformer Encoder",
+      "Multi-Head Attention",
+      "Classification Head"
+    ],
+    "embed_dim": 256,
+    "num_heads": 8,
+    "ff_dim": 512
+  },
+  "supported_crops": [
+    "Corn_(Maize)",
+    "Soybean",
+    "Strawberry",
+    "Bell_Pepper",
+    "Potato",
+    "Grape",
+    "Orange",
+    "Tomato"
+  ],
+  "classes": {
+    "Corn_(Maize)": [
+      "Corn_(Maize)_Healthy",
+      "Corn_(Maize)_Common_Rust",
+      "Corn_(Maize)_Gray_Leaf_Spot",
+      "Corn_(Maize)_Northern_Leaf_Blight"
+    ],
+    "Soybean": [
+      "Soybean_Healthy",
+      "Soybean_Bacterial_Blight",
+      "Soybean_Caterpillar",
+      "Soybean_Diabrotica_Speciosa",
+      "Soybean_Downy_Mildew"
+    ],
+    "Strawberry": [
+      "Strawberry_Healthy",
+      "Strawberry_Leaf_Scorch",
+      "Strawberry_Angular_Leafspot"
+    ],
+    "Bell_Pepper": [
+      "Bell_Pepper_Healthy",
+      "Bell_Pepper_Bacterial_Spot"
+    ],
+    "Potato": [
+      "Potato_Healthy",
+      "Potato_Early_Blight",
+      "Potato_Late_Blight"
+    ],
+    "Grape": [
+      "Grape_Healthy",
+      "Grape_Black_Rot",
+      "Grape_Esca",
+      "Grape_Leaf_Blight"
+    ],
+    "Orange": [
+      "Orange_Healthy",
+      "Orange_Haunglongbing_(Citrus_Greening)"
+    ],
+    "Tomato": [
+      "Tomato_Healthy",
+      "Tomato_Bacterial_Spot",
+      "Tomato_Early_Blight",
+      "Tomato_Late_Blight",
+      "Tomato_Leaf_Mold",
+      "Tomato_Septoria_Leaf_Spot",
+      "Tomato_Spider_Mites",
+      "Tomato_Target_Spot",
+      "Tomato_Mosaic_Virus",
+      "Tomato_Yellow_Leaf_Curl_Virus"
+    ]
+  },
+  "total_classes": 30,
+  "input_shape": [224, 224, 3],
+  "total_parameters": 8500000,
+  "training_config": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "loss": "categorical_crossentropy",
+    "metrics": ["accuracy", "top3_accuracy"],
+    "batch_size": 16,
+    "epochs": 100,
+    "data_augmentation": true
+  },
+  "performance": {
+    "status": "Ready for Training",
+    "note": "Model architecture created. Add training data to begin training."
+  }
+}
