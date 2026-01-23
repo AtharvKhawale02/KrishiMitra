@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% csrf_token %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">🤖 Model Performance Dashboard</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            {% if status == 'success' and accuracy_info %}
+                <div class="row">
+                    <!-- Current Accuracy Card -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">Current Accuracy</h5>
+                                <h2>{{ accuracy_info.current_accuracy|floatformat:3 }}</h2>
+                                <small>{{ accuracy_info.current_accuracy|floatformat:1 }}%</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Contributions Card -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">User Uploads</h5>
+                                <h2>{{ accuracy_info.user_uploads_count }}</h2>
+                                <small>Images contributed</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Model Updates Card -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">Model Updates</h5>
+                                <h2>{{ accuracy_info.total_continuous_updates }}</h2>
+                                <small>Continuous learning cycles</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Improvement Card -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Improvement</h5>
+                                <h2>+{{ accuracy_info.total_accuracy_improvement|floatformat:3 }}</h2>
+                                <small>Since deployment</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Model Information -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>📊 Model Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Model Type:</strong></td>
+                                        <td>{{ accuracy_info.model_info.model_type }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Parameters:</strong></td>
+                                        <td>{{ accuracy_info.model_info.parameters|floatformat:0 }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Classes:</strong></td>
+                                        <td>{{ accuracy_info.model_info.classes|join:", " }}</td>
+                                    </tr>
+                                    {% if accuracy_info.model_info.last_update %}
+                                    <tr>
+                                        <td><strong>Last Update:</strong></td>
+                                        <td>{{ accuracy_info.model_info.last_update }}</td>
+                                    </tr>
+                                    {% endif %}
+                                    {% if accuracy_info.model_info.total_training_samples %}
+                                    <tr>
+                                        <td><strong>Training Samples:</strong></td>
+                                        <td>{{ accuracy_info.model_info.total_training_samples }}</td>
+                                    </tr>
+                                    {% endif %}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>📈 Performance History</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if accuracy_info.performance_history %}
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Update</th>
+                                                    <th>Accuracy</th>
+                                                    <th>Improvement</th>
+                                                    <th>Updated</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for update in accuracy_info.performance_history %}
+                                                <tr>
+                                                    <td>{{ forloop.counter }}</td>
+                                                    <td>{{ update.new_accuracy|floatformat:3 }}</td>
+                                                    <td>
+                                                        {% if update.accuracy_improvement > 0 %}
+                                                            <span class="text-success">+{{ update.accuracy_improvement|floatformat:3 }}</span>
+                                                        {% else %}
+                                                            <span class="text-muted">{{ update.accuracy_improvement|floatformat:3 }}</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if update.model_updated %}
+                                                            <span class="badge bg-success">Yes</span>
+                                                        {% else %}
+                                                            <span class="badge bg-secondary">No</span>
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted">No performance history available yet.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>🔧 Model Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <a href="?evaluate=true" class="btn btn-primary me-2">
+                                    🧪 Force Model Evaluation
+                                </a>
+                                <button class="btn btn-warning me-2" onclick="triggerCompleteTraining()">
+                                    🚀 Trigger Complete Retraining
+                                </button>
+                                <a href="{% url 'upload_image' %}" class="btn btn-success">
+                                    📸 Upload Image for Testing
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            {% elif status == 'error' %}
+                <div class="alert alert-danger">
+                    <h5>❌ Error Loading Model Status</h5>
+                    <p>{{ error_message }}</p>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">
+                    <h5>⚠️ Model Status Unknown</h5>
+                    <p>Unable to retrieve model performance information.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+// Function to get CSRF token from cookies
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function triggerCompleteTraining() {
+    if (confirm('This will start complete model retraining. This may take a long time. Continue?')) {
+        const button = event.target;
+        button.disabled = true;
+        button.innerHTML = '⏳ Training in Progress...';
+        
+        fetch('{% url "trigger_complete_training" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken'),
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert(`Training completed successfully!\nAccuracy: ${data.results.test_accuracy.toFixed(4)}\nEpochs: ${data.results.epochs_trained}`);
+                location.reload();
+            } else {
+                alert(`Training failed: ${data.message}`);
+                button.disabled = false;
+                button.innerHTML = '🚀 Trigger Complete Retraining';
+            }
+        })
+        .catch(error => {
+            alert(`Error: ${error}`);
+            button.disabled = false;
+            button.innerHTML = '🚀 Trigger Complete Retraining';
+        });
+    }
+}
+</script>
+{% endblock %}

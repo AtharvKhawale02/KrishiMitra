@@ -1,0 +1,93 @@
+[
+  {
+    "timestamp": "2025-09-27T02:46:58.453043",
+    "user_id": "anonymous",
+    "disease_class": "Healthy",
+    "image_path": "datasets\\user_uploaded\\labeled\\Healthy\\user_1758921418_0ad88d7a-c14a-4ac9-8520-c11a0ade3a8f___UF_lfhaeoo.GRC_BS_Lab_Leaf_0996.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-27T02:47:32.285566",
+    "user_id": "anonymous",
+    "disease_class": "Healthy",
+    "image_path": "datasets\\user_uploaded\\labeled\\Healthy\\user_1758921452_0ad88d7a-c14a-4ac9-8520-c11a0ade3a8f___UF_eeD8JDV.GRC_BS_Lab_Leaf_0996.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-28T01:26:16.471768",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759002976_0a246e71-0551-4603-a017-d1dfc4ea06be___Com.G_SpM_FL_1178.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-28T01:27:37.220747",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759003057_0ad80523-3f34-41ae-aec8-e676546ddde5___Com.G_SpM_FL_8489.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-28T01:31:11.077051",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759003271_0ad80523-3f34-41ae-aec8-e676546ddde5___Com_QlEHi6y.G_SpM_FL_8489.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-28T01:45:45.753404",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759004145_0bc8fe4f-f614-43ce-bb2f-e3c0ef79f148___Crnl_L.Mold_8907.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-28T01:47:44.558281",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759004264_0b6c4305-0cdc-4150-914b-5d7a5acb7881___Com.G_TgS_FL_8257.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-28T01:48:03.828950",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759004283_0ba474dd-0cfd-4fd2-a58c-8e3d18dbe7c3___JR_HL_8395.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-28T01:48:25.441556",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759004305_0b3e5032-8ae8-49ac-8157-a1cac3df01dd___RS_HL_1817.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-29T23:05:31.333890",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759167331_0c05f5bb-e38d-422f-8b1c-632d8c0d730c___PSU_CG_2133.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-30T01:11:19.953536",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759174879_00c07a77-15e6-4815-92d4-8d1e1afb7f3c___PSU_CG_2052.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-30T02:19:10.829936",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759178950_00a538f3-8421-43ab-9e6f-758d36180dd3___YLCV_NREC_2667.JPG",
+    "upload_count": 1
+  },
+  {
+    "timestamp": "2025-09-30T02:23:19.154248",
+    "user_id": "anonymous",
+    "disease_class": "Citrus_Canker",
+    "image_path": "datasets\\user_uploaded\\labeled\\Citrus_Canker\\user_1759179199_00c16232-5beb-41a1-9a05-b18a02f10ca1___YLCV_NREC_2536.JPG",
+    "upload_count": 1
+  }
+]

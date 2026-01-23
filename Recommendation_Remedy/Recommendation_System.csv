@@ -1,0 +1,53 @@
+Plant Name,Disease Name (English),Disease Name (Hindi),Disease Name (Marathi),Reasons of Disease,Symptoms of Disease,Chemical Pesticide (Name & Dosage),Organic / Natural Remedy,Long-Term Solution
+Tomato,Tomato Bacterial Spot,टमाटर जीवाणु धब्बा,टोमॅटो जीवाणूजन्य डाग,"Xanthomonas bacteria, high humidity, infected seeds","Water-soaked spots, yellow halo",Copper Oxychloride @ 2.5 g/L water,Neem oil spray @ 3 ml/L,"Certified seeds, crop rotation"
+Tomato,Tomato Early Blight,टमाटर अर्ली ब्लाइट,टोमॅटो लवकर करपा,"Alternaria fungus, warm & humid climate","Brown concentric rings, yellowing",Mancozeb @ 2 g/L or Chlorothalonil @ 2 ml/L,Trichoderma viride soil treatment,"Resistant varieties, proper spacing"
+Tomato,Tomato Late Blight,टमाटर लेट ब्लाइट,उशिरा करपा,"Phytophthora fungus, cool moist weather","Water-soaked lesions, white fungal growth",Metalaxyl + Mancozeb @ 2 g/L,Garlic extract spray,Avoid overhead irrigation
+Tomato,Tomato Leaf Mold,टमाटर पत्ती फफूंदी,पानावरील बुरशी,"High humidity, poor ventilation","Yellow patches, olive mold",Hexaconazole @ 1 ml/L,Baking soda spray (5 g/L),Greenhouse humidity control
+Tomato,Tomato Septoria Leaf Spot,टमाटर सेप्टोरिया धब्बा,सेप्टोरिया पान डाग,"Septoria fungus, wet foliage",Small gray spots with dark margins,Chlorothalonil @ 2 ml/L,Neem leaf extract spray,Field sanitation
+Tomato,Tomato Target Spot,टारगेट स्पॉट,लक्ष्य डाग रोग,Corynespora fungus,Circular spots with rings,Azoxystrobin @ 1 ml/L,Cow urine-based spray,Remove crop residues
+Tomato,Tomato Spider Mites,मकड़ी कीट,कोळी कीड,"Hot dry weather, mite infestation","Yellow speckles, webbing",Abamectin @ 0.5 ml/L,Neem oil @ 5 ml/L,Biological control
+Tomato,Tomato Yellow Leaf Curl Virus,पीला पत्ता मुड़ना वायरस,पिवळे पान वळण विषाणू,Whitefly transmission,"Leaf curl, yellowing",Imidacloprid @ 0.3 ml/L,Yellow sticky traps,Resistant hybrids
+Tomato,Tomato Mosaic Virus,टमाटर मोज़ेक वायरस,टोमॅटो मोजेक विषाणू,"Infected tools, seeds",Mottled distorted leaves,No chemical control,"Remove infected plants, milk spray",Tool sterilization
+Tomato,Tomato Healthy,स्वस्थ टमाटर,निरोगी टोमॅटो,Proper crop management,Green healthy leaves,Balanced NPK fertilizer,"Vermicompost, jeevamrut",Continue good practices
+Orange,Citrus Canker,सिट्रस कैंकर,सिट्रस कॅंकर,"Xanthomonas bacteria, wind-driven rain",Raised corky lesions on leaves and fruits,Copper Oxychloride @ 3 g/L,Neem oil spray @ 3 ml/L,Use disease-free planting material
+Orange,Citrus Greening (HLB),सिट्रस ग्रीनिंग,हुआंगलॉन्गबिंग,Asian citrus psyllid vector,"Yellow mottling, misshapen fruits",Imidacloprid @ 0.3 ml/L (vector control),Neem oil + sticky traps,"Remove infected trees, resistant rootstocks"
+Orange,Citrus Black Spot,सिट्रस ब्लैक स्पॉट,काळा डाग रोग,"Guignardia fungus, humid climate",Black necrotic spots on leaves,Mancozeb @ 2 g/L,Cow urine spray,"Field sanitation, pruning"
+Orange,Melanose,मेलानोज,मेलॅनोज,"Diaporthe fungus, dead wood",Small dark rough spots,Copper fungicide @ 2.5 g/L,Trichoderma application,Remove dead twigs
+Orange,Powdery Mildew (Citrus),पाउडरी मिल्ड्यू,भुरी बुरशी,"High humidity, cool weather",White powdery coating,Sulfur @ 2 g/L,Baking soda spray,Proper spacing and airflow
+Orange,Healthy Orange,स्वस्थ संत्रा,निरोगी संत्रा,Proper nutrition and care,Green healthy leaves,Balanced NPK application,Vermicompost,Maintain orchard hygiene
+Grape,Grape Black Rot,ब्लैक रॉट,काळा कुज रोग,"Guignardia fungus, warm humid weather","Brown spots with black margins, shriveled berries",Mancozeb @ 2 g/L,Neem oil @ 3 ml/L,Pruning and vineyard sanitation
+Grape,Grape Esca (Black Measles),एस्का रोग,एस्का रोग,Fungal trunk pathogens,"Tiger stripe leaves, sudden vine death",No effective chemical control,Trichoderma application,Remove infected vines
+Grape,Grape Leaf Blight,पत्ती झुलसा,पान करपा,"Fungal infection, excess moisture",Leaf browning and drying,Copper fungicide @ 2.5 g/L,Neem extract spray,Proper irrigation management
+Grape,Grape Powdery Mildew,पाउडरी मिल्ड्यू,भुरी बुरशी,"Uncinula fungus, dry warm weather",White powdery growth on leaves,Sulfur @ 2 g/L,Baking soda spray,Good airflow and spacing
+Grape,Grape Downy Mildew,डाउनी मिल्ड्यू,डाउनी बुरशी,"Plasmopara fungus, high humidity","Yellow oil spots, white growth underside",Metalaxyl + Mancozeb @ 2 g/L,Garlic extract spray,Avoid overhead irrigation
+Grape,Healthy Grape,स्वस्थ द्राक्ष,निरोगी द्राक्ष,Proper vineyard management,Green healthy leaves,Balanced nutrient spray,"Vermicompost, jeevamrut",Regular monitoring
+Potato,Potato Early Blight,आलू अर्ली ब्लाइट,बटाटा लवकर करपा,"Alternaria fungus, warm humid climate",Brown concentric rings on leaves,Mancozeb @ 2 g/L,Neem oil @ 3 ml/L,"Crop rotation, resistant varieties"
+Potato,Potato Late Blight,आलू लेट ब्लाइट,बटाटा उशिरा करपा,"Phytophthora infestans, cool moist weather","Water-soaked lesions, rapid leaf decay",Metalaxyl + Mancozeb @ 2 g/L,Garlic + neem extract spray,Avoid overhead irrigation
+Potato,Potato Black Scurf,ब्लैक स्कर्फ,काळी खरूज,"Rhizoctonia fungus, infected tubers","Black patches on tubers, weak shoots",Carbendazim @ 1 g/L (seed treatment),Trichoderma seed treatment,Use certified seed tubers
+Potato,Potato Leaf Roll Virus,लीफ रोल वायरस,पान गुंडाळी विषाणू,Aphid transmission,"Upward rolling leaves, stunted growth",Imidacloprid @ 0.3 ml/L (vector control),Neem oil spray + yellow traps,"Virus-free seeds, aphid control"
+Potato,Potato Mosaic Virus,मोज़ेक वायरस,मोजेक विषाणू,"Infected seeds, aphids","Mottled leaves, reduced yield",No direct chemical control,Remove infected plants,Use certified virus-free seeds
+Potato,Healthy Potato,स्वस्थ आलू,निरोगी बटाटा,Proper nutrient & water management,Green healthy leaves,Balanced NPK fertilizer,"Vermicompost, jeevamrut",Good agricultural practices
+Bell Papper,Pepper Bacterial Spot,मिर्च जीवाणु धब्बा,मिरची जीवाणूजन्य डाग,"Xanthomonas bacteria, high humidity","Water-soaked spots, leaf drop",Copper Oxychloride @ 2.5 g/L,Neem oil @ 3 ml/L,"Certified seeds, crop rotation"
+Bell Papper,Pepper Leaf Blight,पत्ती झुलसा,पान करपा,"Fungal infection, excess moisture","Brown lesions, drying leaves",Mancozeb @ 2 g/L,Trichoderma soil application,Proper drainage and spacing
+Bell Papper,Pepper Powdery Mildew,पाउडरी मिल्ड्यू,भुरी बुरशी,"High humidity, cool weather",White powdery growth,Sulfur @ 2 g/L,Baking soda spray,Good airflow
+Bell Papper,Pepper Mosaic Virus,मिर्च मोज़ेक वायरस,मिरची मोजेक विषाणू,"Aphids, infected seeds","Mottled leaves, distorted growth",No chemical control,Remove infected plants,Virus-free seeds
+Bell Papper,Pepper Leaf Curl Virus,पत्ता मरोड़ वायरस,पान वळण विषाणू,Whitefly transmission,"Leaf curling, stunted growth",Imidacloprid @ 0.3 ml/L,Neem oil + yellow traps,Resistant varieties
+Bell Papper,Healthy Bell Pepper,स्वस्थ शिमला मिर्च,निरोगी ढोबळी मिरची,Proper nutrient & water management,Green healthy leaves,Balanced NPK fertilizer,"Vermicompost, jeevamrut",Good agricultural practices
+Strawberry,Strawberry Leaf Scorch,स्ट्रॉबेरी लीफ स्कॉर्च,स्ट्रॉबेरी पान करपा,"Fungal infection, warm humid climate","Purple spots turning brown, leaf drying",Mancozeb @ 2 g/L,Neem oil @ 3 ml/L,"Remove infected leaves, spacing"
+Strawberry,Strawberry Leaf Spot,स्ट्रॉबेरी पत्ती धब्बा,स्ट्रॉबेरी पान डाग,"Mycosphaerella fungus, wet leaves",White center spots with purple border,Copper fungicide @ 2.5 g/L,Neem leaf extract spray,Field sanitation
+Strawberry,Strawberry Powdery Mildew,पाउडरी मिल्ड्यू,भुरी बुरशी,"High humidity, cool weather",White powdery growth on leaves,Sulfur @ 2 g/L,Baking soda spray,Good airflow & spacing
+Strawberry,Strawberry Verticillium Wilt,वर्टिसिलियम विल्ट,वर्टिसिलियम मुरगळ,"Soil-borne fungus, infected soil","Wilting, yellowing of older leaves",No effective chemical control,Trichoderma soil application,"Crop rotation, resistant varieties"
+Strawberry,Strawberry Angular Leaf Spot,एंगुलर लीफ स्पॉट,कोनीय पान डाग,"Bacterial infection, splashing water",Water-soaked angular spots,Copper bactericide @ 2 g/L,Neem oil spray,Avoid overhead irrigation
+Strawberry,Healthy Strawberry,स्वस्थ स्ट्रॉबेरी,निरोगी स्ट्रॉबेरी,Proper nutrient & water management,Green healthy leaves,Balanced NPK fertilizer,"Vermicompost, jeevamrut",Good agricultural practices
+Soyabean,Soybean Rust,सोयाबीन रस्ट,सोयाबीन गंज रोग,"Phakopsora fungus, humid climate",Reddish-brown pustules on leaves,Propiconazole @ 1 ml/L,Neem oil @ 3 ml/L,"Resistant varieties, timely sowing"
+Soyabean,Soybean Bacterial Blight,बैक्टीरियल ब्लाइट,जीवाणूजन्य करपा,"Pseudomonas bacteria, wet conditions",Water-soaked angular spots,Copper Oxychloride @ 2.5 g/L,Neem extract spray,Use disease-free seeds
+Soyabean,Soybean Downy Mildew,डाउनी मिल्ड्यू,डाउनी बुरशी,"Peronospora fungus, high humidity","Yellow patches, gray growth underside",Metalaxyl @ 2 g/L,Garlic extract spray,Crop rotation
+Soyabean,Soybean Mosaic Virus,सोयाबीन मोज़ेक वायरस,सोयाबीन मोजेक विषाणू,"Aphid transmission, infected seeds","Mosaic patterns, leaf distortion",No chemical control,Remove infected plants,Virus-free seeds
+Soyabean,Soybean Frogeye Leaf Spot,फ्रॉगआई लीफ स्पॉट,डोळ्यासारखा पान डाग,Cercospora fungus,Circular gray spots with dark border,Carbendazim @ 1 g/L,Cow urine-based spray,Field sanitation
+Soyabean,Healthy Soybean,स्वस्थ सोयाबीन,निरोगी सोयाबीन,Proper nutrient & water management,Green healthy leaves,Balanced NPK fertilizer,"Vermicompost, jeevamrut",Good agricultural practices
+Corn (Maize),Corn Common Rust,मक्का सामान्य रस्ट,मका गंज रोग,"Puccinia fungus, cool moist weather",Reddish-brown pustules on leaves,Propiconazole @ 1 ml/L,Neem oil @ 3 ml/L,"Resistant hybrids, crop rotation"
+Corn (Maize),Corn Northern Leaf Blight,नॉर्दर्न लीफ ब्लाइट,मका पान करपा,"Exserohilum fungus, high humidity",Long cigar-shaped gray lesions,Mancozeb @ 2 g/L,Trichoderma spray,Remove crop residues
+Corn (Maize),Corn Southern Leaf Blight,सदर्न लीफ ब्लाइट,दक्षिणी पान करपा,"Bipolaris fungus, warm humid climate",Oval tan lesions with dark border,Chlorothalonil @ 2 ml/L,Neem leaf extract spray,Resistant varieties
+Corn (Maize),Corn Gray Leaf Spot,ग्रे लीफ स्पॉट,करडा पान डाग,"Cercospora fungus, continuous maize cropping",Rectangular gray lesions,Azoxystrobin @ 1 ml/L,Cow urine-based spray,Crop rotation
+Corn (Maize),Corn Maize Mosaic Virus,मक्का मोज़ेक वायरस,मका मोजेक विषाणू,Leafhopper transmission,"Mosaic patterns, stunted growth",No direct chemical control,Remove infected plants,Vector management
+Corn (Maize),Healthy Corn,स्वस्थ मक्का,निरोगी मका,Proper nutrient & water management,Green healthy leaves,Balanced NPK fertilizer,"Vermicompost, jeevamrut",Good agricultural practices

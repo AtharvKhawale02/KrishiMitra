@@ -1,0 +1,429 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Upload Image - KrishiMitra" %}{% endblock %}
+
+{% block content %}
+<style>
+/* Inline styles to ensure the page loads properly */
+.hero-section {
+    background: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #f59e0b 100%);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    margin-bottom: 3rem;
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+    .upload-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f0fdf4, #fef3c7);
+    padding: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.card-content {
+    padding: 2rem;
+}
+
+.upload-zone {
+    border: 3px dashed #22c55e;
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #f0fdf4, #fef3c7);
+    position: relative;
+}
+
+.upload-zone:hover {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #fef3c7, #f0fdf4);
+    transform: translateY(-2px);
+}
+
+.upload-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #f59e0b, #22c55e);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.4);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.info-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #22c55e;
+}
+
+.info-card.blue {
+    border-left-color: #3b82f6;
+}
+
+.info-card.amber {
+    border-left-color: #f59e0b;
+}
+
+.step-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.step {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#image-preview {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin: 1rem auto;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.font-bold { font-weight: 700; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-sm { font-size: 0.875rem; }
+.text-gray-600 { color: #6b7280; }
+.text-gray-700 { color: #374151; }
+.text-red-600 { color: #dc2626; }
+.text-green-600 { color: #16a34a; }
+</style>
+
+<div class="upload-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="upload-icon">
+            <i class="fas fa-leaf"></i>
+        </div>
+        <h1 class="text-2xl font-bold mb-4">
+            <div class="mb-2">{% trans "फसल स्वास्थ्य जांच" %}</div>
+            <div>AI Disease Detection</div>
+        </h1>
+        <p class="text-lg mb-6">{% trans "Advanced AI-Powered Crop Health Analysis" %}</p>
+        <p class="text-sm">{% trans "Upload a leaf image and get instant disease detection with personalized treatment recommendations" %}</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="upload-grid">
+        <!-- Upload Form -->
+        <div class="card">
+            <div class="card-header">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h2 class="text-xl font-bold mb-4">{% trans "Upload Leaf Image" %}</h2>
+                <p class="text-gray-600">{% trans "Take a photo or select an image for instant AI analysis" %}</p>
+            </div>
+            
+            <div class="card-content">
+                <form method="post" enctype="multipart/form-data" id="upload-form">
+                    {% csrf_token %}
+                    
+                    <div class="upload-zone" onclick="document.getElementById('{{ form.image.id_for_label }}').click()">
+                        <div id="upload-content">
+                            <div class="upload-icon">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-4">{% trans "Click to select or drag & drop" %}</h3>
+                            <p class="text-gray-600 mb-4">{% trans "Support for JPG, PNG, JPEG, GIF files up to 5MB" %}</p>
+                            
+                            <!-- Mobile camera button -->
+                            <div class="mt-4" id="camera-section">
+                                <button type="button" onclick="event.stopPropagation(); document.getElementById('{{ form.image.id_for_label }}').click();" class="btn btn-primary" style="width: auto; padding: 0.75rem 1.5rem;">
+                                    <i class="fas fa-camera" style="margin-right: 0.5rem;"></i>{% trans "Take Photo" %}
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Hidden file input -->
+                        {{ form.image }}
+                        
+                        <!-- Preview area -->
+                        <div id="preview-section" class="hidden">
+                            <img id="image-preview" alt="Preview">
+                            <p id="file-info" class="text-sm text-gray-700 mt-4"></p>
+                            <div class="mt-4">
+                                <button type="button" onclick="removeImage()" class="text-red-600 text-sm">
+                                    <i class="fas fa-times"></i> {% trans "Remove Image" %}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if form.image.errors %}
+                        <div class="mt-4 text-sm text-red-600">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            {{ form.image.errors }}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="text-center mt-6">
+                        <button type="submit" id="analyze-btn" disabled class="btn btn-primary">
+                            <span id="btn-text">
+                                <i class="fas fa-seedling" style="margin-right: 0.5rem;"></i>{% trans "Analyze Crop Health" %}
+                            </span>
+                            <span id="loading-text" class="hidden">
+                                <i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>{% trans "Analyzing..." %}
+                            </span>
+                        </button>
+                        <p class="text-sm text-gray-600 mt-4">
+                            <i class="fas fa-info-circle"></i> {% trans "Analysis typically takes 3-5 seconds" %}
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Info Sidebar -->
+        <div>
+            <!-- Mobile Tips -->
+            <div class="info-card blue">
+                <div class="text-center mb-4">
+                    <i class="fas fa-mobile-alt text-2xl" style="color: #3b82f6;"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4">📱 {% trans "Mobile Users" %}</h3>
+                <p class="text-gray-700 mb-4">{% trans "Use your camera to capture leaf images directly for instant analysis!" %}</p>
+                <ul class="text-sm text-gray-600">
+                    <li>• {% trans "Ensure good lighting" %}</li>
+                    <li>• {% trans "Fill frame with leaf" %}</li>
+                    <li>• {% trans "Keep image steady" %}</li>
+                </ul>
+            </div>
+            
+            <!-- Best Practices -->
+            <div class="info-card amber">
+                <div class="text-center mb-4">
+                    <i class="fas fa-lightbulb text-2xl" style="color: #f59e0b;"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4">💡 {% trans "Best Practices" %}</h3>
+                <ul class="text-sm text-gray-700">
+                    <li class="mb-2">• <strong>{% trans "Clear Focus:" %}</strong> {% trans "Leaf should be sharp and detailed" %}</li>
+                    <li class="mb-2">• <strong>{% trans "Good Lighting:" %}</strong> {% trans "Natural daylight works best" %}</li>
+                    <li class="mb-2">• <strong>{% trans "Close-up Shot:" %}</strong> {% trans "Leaf should fill most of the frame" %}</li>
+                </ul>
+            </div>
+            
+            <!-- AI Features -->
+            <div class="info-card">
+                <div class="text-center mb-4">
+                    <i class="fas fa-brain text-2xl" style="color: #22c55e;"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4">🧠 {% trans "AI Features" %}</h3>
+                <ul class="text-sm text-gray-700">
+                    <li>• {% trans "Disease pattern recognition" %}</li>
+                    <li>• {% trans "Treatment recommendations" %}</li>
+                    <li>• {% trans "Confidence scoring" %}</li>
+                    <li>• {% trans "Continuous learning" %}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- How It Works -->
+    <div class="card mt-6">
+        <div class="card-header">
+            <h2 class="text-xl font-bold">{% trans "How It Works" %}</h2>
+            <p class="text-gray-600">{% trans "Simple 3-step process for accurate disease detection" %}</p>
+        </div>
+        <div class="card-content">
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="font-bold mb-2">{% trans "Upload Image" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Take a clear photo or upload an image of the affected leaf" %}</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="font-bold mb-2">{% trans "AI Analysis" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Our hybrid deep learning model analyzes the image" %}</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="font-bold mb-2">{% trans "Get Results" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Receive instant diagnosis with treatment recommendations" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('{{ form.image.id_for_label }}');
+    const uploadContent = document.getElementById('upload-content');
+    const previewSection = document.getElementById('preview-section');
+    const imagePreview = document.getElementById('image-preview');
+    const fileInfo = document.getElementById('file-info');
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const btnText = document.getElementById('btn-text');
+    const loadingText = document.getElementById('loading-text');
+    const form = document.getElementById('upload-form');
+
+    // Setup file input for mobile
+    if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+        fileInput.setAttribute('capture', 'environment');
+        fileInput.setAttribute('accept', 'image/*');
+    }
+
+    // File input styling
+    fileInput.style.position = 'absolute';
+    fileInput.style.opacity = '0';
+    fileInput.style.pointerEvents = 'none';
+    fileInput.style.width = '1px';
+    fileInput.style.height = '1px';
+
+    // File change handler
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+            handleFile(e.target.files[0]);
+        }
+    });
+
+    function handleFile(file) {
+        if (!file.type.startsWith('image/')) {
+            alert('{% trans "Please select an image file (JPG, PNG, GIF)" %}');
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert('{% trans "File size should be less than 5MB" %}');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            imagePreview.src = e.target.result;
+            fileInfo.textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+            uploadContent.classList.add('hidden');
+            previewSection.classList.remove('hidden');
+            analyzeBtn.disabled = false;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Remove image function
+    window.removeImage = function() {
+        fileInput.value = '';
+        previewSection.classList.add('hidden');
+        uploadContent.classList.remove('hidden');
+        analyzeBtn.disabled = true;
+    };
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        if (!fileInput.files.length) {
+            e.preventDefault();
+            alert('{% trans "Please select an image first" %}');
+            return;
+        }
+
+        analyzeBtn.disabled = true;
+        btnText.classList.add('hidden');
+        loadingText.classList.remove('hidden');
+    });
+});
+</script>
+{% endblock %}

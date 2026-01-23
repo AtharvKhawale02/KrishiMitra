@@ -1,0 +1,737 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{% get_current_language as LANGUAGE_CODE %}{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "KrishiMitra - AI-Powered Crop Health Assistant" %}{% endblock %}</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'krishi': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16'
+                        },
+                        'accent': {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f'
+                        }
+                    },
+                    fontFamily: {
+                        'hindi': ['Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+                        'primary': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'gradient': 'gradient 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    },
+                    backgroundSize: {
+                        '300%': '300%',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles and Fallbacks -->
+    <style>
+        /* Ensure page loads even if Tailwind fails */
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            color: #334155;
+            min-height: 100vh;
+        }
+        
+        /* Loading state */
+        body:not(.loaded) .animate-float,
+        body:not(.loaded) .animate-pulse {
+            animation-play-state: paused;
+        }
+        
+        /* Ensure minimum page structure */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Ensure visibility */
+        [data-aos] {
+            opacity: 1 !important;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #16a34a, #22c55e, #059669, #047857);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Enhanced mobile responsiveness */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+            
+            .features-card {
+                padding: 1rem;
+            }
+            
+            .upload-zone {
+                padding: 2rem 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+        }
+        
+        /* Interactive button effects */
+        .btn-interactive {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-interactive::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-interactive:hover::before {
+            left: 100%;
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Enhanced focus states for accessibility */
+        .focus-ring:focus {
+            outline: 2px solid #22c55e;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="font-primary min-h-screen bg-gradient-to-br from-krishi-50 via-green-50 to-emerald-50 relative overflow-x-hidden">
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-10 left-10 w-20 h-20 bg-krishi-200 rounded-full opacity-20 animate-float"></div>
+        <div class="absolute top-40 right-20 w-32 h-32 bg-accent-200 rounded-full opacity-15 animate-float" style="animation-delay: -2s;"></div>
+        <div class="absolute bottom-20 left-1/4 w-24 h-24 bg-krishi-300 rounded-full opacity-10 animate-float" style="animation-delay: -4s;"></div>
+        <div class="absolute bottom-32 right-10 w-16 h-16 bg-accent-300 rounded-full opacity-25 animate-float" style="animation-delay: -1s;"></div>
+    </div>
+
+    <!-- Enhanced Navigation -->
+    <nav class="bg-gradient-to-r from-green-800 via-green-700 to-emerald-700 shadow-2xl sticky top-0 z-50 backdrop-blur-lg border-b border-green-600/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-18">
+                <div class="flex items-center space-x-4" data-aos="fade-right">
+                    <div class="flex-shrink-0 relative">
+                        <div class="absolute inset-0 bg-yellow-400 rounded-full opacity-30 animate-pulse-slow"></div>
+                        <i class="fas fa-leaf text-yellow-400 text-3xl relative z-10 animate-bounce-slow drop-shadow-lg"></i>
+                    </div>
+                    <a href="{% url 'upload_image' %}" class="group text-white font-bold text-xl sm:text-2xl hover:text-yellow-300 transition-all duration-300 transform hover:scale-105">
+                        <span class="text-white drop-shadow-lg font-extrabold tracking-wide" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">KrishiMitra</span>
+                        <div class="h-0.5 bg-yellow-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="sm:hidden" data-aos="fade-left">
+                    <button id="mobile-menu-btn" class="text-white hover:text-yellow-300 focus:outline-none group p-3 rounded-lg transition-all duration-300 hover:bg-white/10 border border-white/20">
+                        <i class="fas fa-bars text-xl group-hover:rotate-90 transition-transform duration-300"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop navigation -->
+                <div class="hidden sm:flex items-center space-x-2" data-aos="fade-left" data-aos-delay="100">
+                    <a href="{% url 'upload_image' %}" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                        <i class="fas fa-home mr-2 group-hover:animate-bounce"></i> {% trans "Home" %}
+                        <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                    </a>
+                    
+                    <a href="/api/chatbot/" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                        <i class="fas fa-robot mr-2 group-hover:animate-pulse"></i> {% trans "KrishiBot" %}
+                        <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                    </a>
+                    
+                    {% if user.is_authenticated %}
+                        <!-- Show appropriate dashboard based on user role -->
+                        {% if user.is_superuser %}
+                            <a href="{% url 'admin_dashboard' %}" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                                <i class="fas fa-tachometer-alt mr-2 group-hover:animate-spin"></i> {% trans "Admin Dashboard" %}
+                                <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'user_dashboard' %}" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                                <i class="fas fa-leaf mr-2 group-hover:animate-pulse"></i> {% trans "My Dashboard" %}
+                                <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                            </a>
+                        {% endif %}
+                        
+                        <a href="{% url 'logout' %}" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                            <i class="fas fa-sign-out-alt mr-2 group-hover:translate-x-1 transition-transform duration-300"></i> {% trans "Logout" %}
+                            <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                            <i class="fas fa-sign-in-alt mr-2 group-hover:translate-x-1 transition-transform duration-300"></i> {% trans "Login" %}
+                            <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                        </a>
+                    {% endif %}
+                    
+                    <a href="/model-status/" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                        <i class="fas fa-brain mr-2 group-hover:text-yellow-400"></i> {% trans "AI Status" %}
+                        <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                    </a>
+                    
+                    <a href="{% url 'about_page' %}" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg font-semibold">
+                        <i class="fas fa-users mr-2 group-hover:animate-pulse"></i> {% trans "About Us" %}
+                        <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                    </a>
+                    
+                    <!-- Enhanced Language Selector (English & Marathi) -->
+                    <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                        <button id="language-btn" type="button" class="group relative text-white hover:text-yellow-300 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 flex items-center hover:bg-white/10 hover:shadow-lg font-semibold">
+                            <i class="fas fa-globe mr-2 group-hover:animate-spin"></i>
+                            {% get_current_language as LANGUAGE_CODE %}
+                            <span class="font-medium">
+                                {% if LANGUAGE_CODE == 'mr' %}<span class="font-hindi">मराठी</span>
+                                {% else %}English{% endif %}
+                            </span>
+                            <i class="fas fa-chevron-down ml-2 text-xs group-hover:rotate-180 transition-transform duration-300"></i>
+                            <span class="absolute inset-0 rounded-xl bg-white/5 scale-95 group-hover:scale-100 transition-transform duration-300"></span>
+                        </button>
+                        <div id="language-menu" class="absolute right-0 mt-3 w-48 bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl py-2 z-[9999] hidden border border-white/20 animate-slide-up">
+                            <form action="{% url 'set_language' %}" method="post" class="m-0">
+                                {% csrf_token %}
+                                <input name="next" type="hidden" value="{{ request.get_full_path }}" />
+                                <button type="submit" name="language" value="en" class="group flex items-center w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-krishi-50 hover:text-krishi-800 transition-all duration-300 rounded-lg mx-1 {% if LANGUAGE_CODE == 'en' %}bg-krishi-100 font-bold{% endif %}">
+                                    <span class="text-lg mr-3">🇬🇧</span>
+                                    <span class="font-medium">English</span>
+                                    {% if LANGUAGE_CODE == 'en' %}<i class="fas fa-check ml-auto text-krishi-600"></i>{% endif %}
+                                </button>
+                                <button type="submit" name="language" value="mr" class="group flex items-center w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-krishi-50 hover:text-krishi-800 transition-all duration-300 rounded-lg mx-1 {% if LANGUAGE_CODE == 'mr' %}bg-krishi-100 font-bold{% endif %}">
+                                    <span class="text-lg mr-3">🇮🇳</span>
+                                    <span class="font-hindi font-medium">मराठी</span>
+                                    {% if LANGUAGE_CODE == 'mr' %}<i class="fas fa-check ml-auto text-krishi-600"></i>{% endif %}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enhanced Mobile menu -->
+            <div id="mobile-menu" class="sm:hidden hidden bg-gradient-to-br from-green-800 to-green-900 backdrop-blur-lg border-t border-white/10">
+                <div class="px-4 pt-4 pb-6 space-y-2">
+                    <a href="{% url 'upload_image' %}" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                        <i class="fas fa-home mr-3 group-hover:animate-bounce"></i> 
+                        <span>{% trans "Home" %}</span>
+                        <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                    </a>
+                    
+                    <a href="/api/chatbot/" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                        <i class="fas fa-robot mr-3 group-hover:animate-pulse"></i> 
+                        <span>{% trans "KrishiBot" %}</span>
+                        <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                    </a>
+                    
+                    {% if user.is_authenticated %}
+                        <!-- Show appropriate dashboard based on user role -->
+                        {% if user.is_superuser %}
+                            <a href="{% url 'admin_dashboard' %}" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                                <i class="fas fa-tachometer-alt mr-3 group-hover:animate-spin"></i> 
+                                <span>{% trans "Admin Dashboard" %}</span>
+                                <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'user_dashboard' %}" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                                <i class="fas fa-leaf mr-3 group-hover:animate-pulse"></i> 
+                                <span>{% trans "My Dashboard" %}</span>
+                                <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </a>
+                        {% endif %}
+                        
+                        <a href="{% url 'logout' %}" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                            <i class="fas fa-sign-out-alt mr-3 group-hover:translate-x-1 transition-transform duration-300"></i> 
+                            <span>{% trans "Logout" %}</span>
+                            <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                            <i class="fas fa-sign-in-alt mr-3 group-hover:translate-x-1 transition-transform duration-300"></i> 
+                            <span>{% trans "Login" %}</span>
+                            <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a>
+                    {% endif %}
+                    
+                    <a href="/model-status/" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                        <i class="fas fa-brain mr-3 group-hover:text-yellow-400"></i> 
+                        <span>{% trans "AI Status" %}</span>
+                        <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                    </a>
+                    
+                    <a href="{% url 'about_page' %}" class="group flex items-center text-white hover:text-yellow-300 block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 hover:bg-white/10 hover:shadow-lg">
+                        <i class="fas fa-users mr-3 group-hover:animate-pulse"></i> 
+                        <span>{% trans "About Us" %}</span>
+                        <i class="fas fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                    </a>
+                    
+                    <!-- Enhanced Mobile Language Selector (English & Marathi) -->
+                    <div class="pt-4 border-t border-white/10">
+                        <p class="text-white text-sm font-medium mb-3 px-4 flex items-center">
+                            <i class="fas fa-globe mr-2"></i>{% trans "Language" %}
+                        </p>
+                        <form action="{% url 'set_language' %}" method="post" class="space-y-2">
+                            {% csrf_token %}
+                            <input name="next" type="hidden" value="{{ request.get_full_path }}" />
+                            {% get_current_language as LANGUAGE_CODE %}
+                            <button type="submit" name="language" value="en" class="group flex items-center w-full text-left text-white hover:text-accent-300 px-4 py-2 text-sm rounded-lg transition-all duration-300 hover:bg-white/10 {% if LANGUAGE_CODE == 'en' %}bg-white/20{% endif %}">
+                                <span class="text-base mr-3">🇬🇧</span>
+                                <span>English</span>
+                                {% if LANGUAGE_CODE == 'en' %}<i class="fas fa-check ml-auto"></i>{% endif %}
+                            </button>
+                            <button type="submit" name="language" value="mr" class="group flex items-center w-full text-left text-white hover:text-accent-300 px-4 py-2 text-sm rounded-lg transition-all duration-300 hover:bg-white/10 {% if LANGUAGE_CODE == 'mr' %}bg-white/20{% endif %}">
+                                <span class="text-base mr-3">🇮🇳</span>
+                                <span class="font-hindi">मराठी</span>
+                                {% if LANGUAGE_CODE == 'mr' %}<i class="fas fa-check ml-auto"></i>{% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="max-w-7xl mx-auto py-6 sm:py-12 px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Enhanced Toast Message System -->
+        {% if messages %}
+            <div class="fixed top-24 right-4 z-50 space-y-3" id="message-container">
+                {% for message in messages %}
+                    <div class="message-toast animate-slide-up {% if message.tags == 'error' %}bg-red-500{% elif message.tags == 'warning' %}bg-yellow-500{% else %}bg-krishi-500{% endif %} text-white p-4 rounded-2xl shadow-2xl max-w-sm backdrop-blur-lg border border-white/20" data-aos="fade-left" data-aos-duration="500">
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 p-1">
+                                {% if message.tags == 'error' %}
+                                    <i class="fas fa-exclamation-triangle text-xl animate-pulse"></i>
+                                {% elif message.tags == 'warning' %}
+                                    <i class="fas fa-exclamation-circle text-xl animate-bounce"></i>
+                                {% else %}
+                                    <i class="fas fa-check-circle text-xl animate-bounce"></i>
+                                {% endif %}
+                            </div>
+                            <div class="flex-1 pt-0.5">
+                                <p class="text-sm font-medium leading-5">{{ message }}</p>
+                            </div>
+                            <button onclick="this.parentElement.parentElement.remove()" class="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors duration-200 group">
+                                <i class="fas fa-times text-sm group-hover:rotate-90 transition-transform duration-300"></i>
+                            </button>
+                        </div>
+                        <div class="mt-2 bg-white/20 h-1 rounded-full overflow-hidden">
+                            <div class="h-full bg-white/40 rounded-full w-full animate-pulse"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% block content %}
+        <!-- Default content if nothing else loads -->
+        <div class="text-center py-20">
+            <div class="animate-spin mx-auto mb-8 w-16 h-16 border-4 border-krishi-500 border-t-transparent rounded-full"></div>
+            <p class="text-krishi-600 text-lg">Loading KrishiMitra...</p>
+        </div>
+        {% endblock %}
+    </main>
+    
+    <!-- Enhanced Professional Footer -->
+    <footer class="relative mt-20 bg-gradient-to-br from-krishi-900 via-krishi-800 to-krishi-700 text-white overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 25% 25%, #22c55e 2px, transparent 2px), radial-gradient(circle at 75% 75%, #16a34a 2px, transparent 2px); background-size: 50px 50px;"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto">
+            <!-- Main Footer Content -->
+            <div class="px-6 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Brand Section -->
+                    <div class="lg:col-span-2" data-aos="fade-up">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-3 bg-accent-500 rounded-2xl">
+                                <i class="fas fa-leaf text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-shadow">KrishiMitra</h3>
+                                <p class="text-yellow-300 text-sm font-semibold">by Team Samarthya</p>
+                            </div>
+                        </div>
+                        <p class="text-krishi-200 text-lg leading-relaxed mb-6">
+                            Empowering farmers with cutting-edge AI technology for early disease detection and smart crop management solutions.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="group p-3 bg-white/10 rounded-full hover:bg-accent-500 transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-facebook-f group-hover:animate-bounce"></i>
+                            </a>
+                            <a href="#" class="group p-3 bg-white/10 rounded-full hover:bg-accent-500 transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-twitter group-hover:animate-bounce"></i>
+                            </a>
+                            <a href="#" class="group p-3 bg-white/10 rounded-full hover:bg-accent-500 transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-instagram group-hover:animate-bounce"></i>
+                            </a>
+                            <a href="#" class="group p-3 bg-white/10 rounded-full hover:bg-accent-500 transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-linkedin-in group-hover:animate-bounce"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <h4 class="text-xl font-bold mb-6 text-accent-300">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="{% url 'upload_image' %}" class="group flex items-center text-krishi-200 hover:text-accent-300 transition-colors duration-300">
+                                <i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                                Disease Detection
+                            </a></li>
+                            {% if user.is_authenticated %}
+                                {% if user.is_superuser %}
+                                    <li><a href="{% url 'admin_dashboard' %}" class="group flex items-center text-krishi-200 hover:text-accent-300 transition-colors duration-300">
+                                        <i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                                        Admin Dashboard
+                                    </a></li>
+                                {% else %}
+                                    <li><a href="{% url 'user_dashboard' %}" class="group flex items-center text-krishi-200 hover:text-accent-300 transition-colors duration-300">
+                                        <i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                                        My Dashboard
+                                    </a></li>
+                                {% endif %}
+                            {% else %}
+                                <li><a href="{% url 'login' %}" class="group flex items-center text-krishi-200 hover:text-accent-300 transition-colors duration-300">
+                                    <i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                                    Login
+                                </a></li>
+                            {% endif %}
+                            <li><a href="/model-status/" class="group flex items-center text-krishi-200 hover:text-accent-300 transition-colors duration-300">
+                                <i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                                AI Model Status
+                            </a></li>
+                            <li><a href="#" class="group flex items-center text-krishi-200 hover:text-accent-300 transition-colors duration-300">
+                                <i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                                Help & Support
+                            </a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Technology Stack -->
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <h4 class="text-xl font-bold mb-6 text-accent-300">Powered By</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors duration-300">
+                                <i class="fab fa-python text-2xl text-accent-400"></i>
+                                <div>
+                                    <p class="font-semibold text-sm">Django Framework</p>
+                                    <p class="text-xs text-krishi-300">Web Development</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors duration-300">
+                                <i class="fas fa-brain text-2xl text-accent-400"></i>
+                                <div>
+                                    <p class="font-semibold text-sm">TensorFlow AI</p>
+                                    <p class="text-xs text-krishi-300">Machine Learning</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors duration-300">
+                                <i class="fas fa-mobile-alt text-2xl text-accent-400"></i>
+                                <div>
+                                    <p class="font-semibold text-sm">Responsive Design</p>
+                                    <p class="text-xs text-krishi-300">Mobile First</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-krishi-600 px-6 py-6">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <div class="flex items-center space-x-2 text-sm text-krishi-300">
+                        <i class="fas fa-copyright"></i>
+                        <span>2025 KrishiMitra by Team Samarthya. All rights reserved.</span>
+                    </div>
+                    <div class="flex items-center space-x-6 text-sm">
+                        <a href="#" class="text-krishi-300 hover:text-yellow-300 transition-colors duration-300">Privacy Policy</a>
+                        <a href="#" class="text-krishi-300 hover:text-yellow-300 transition-colors duration-300">Terms of Service</a>
+                        <a href="#" class="text-krishi-300 hover:text-yellow-300 transition-colors duration-300">Contact Us</a>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm text-krishi-300">
+                        <i class="fas fa-heart text-red-400 animate-pulse"></i>
+                        <span>Made with ❤️ by Team Samarthya</span>
+                        <i class="fas fa-seedling text-krishi-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile menu and language selector scripts -->
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Language selector functionality
+        const languageBtn = document.getElementById('language-btn');
+        const languageMenu = document.getElementById('language-menu');
+        
+        if (languageBtn && languageMenu) {
+            languageBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                languageMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const languageMenu = document.getElementById('language-menu');
+            const languageBtn = document.getElementById('language-btn');
+            
+            // Close mobile menu
+            if (mobileMenu && mobileMenuBtn && !mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+            
+            // Close language menu
+            if (languageMenu && languageBtn && !languageMenu.contains(event.target) && !languageBtn.contains(event.target)) {
+                languageMenu.classList.add('hidden');
+            }
+        });
+    </script>
+
+    <!-- Initialize AOS and other libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                offset: 50
+            });
+        });
+
+        // Add loading state management
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-xl shadow-2xl transform translate-x-full transition-all duration-500 ${getToastClasses(type)}`;
+            toast.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <div class="flex-shrink-0">
+                        <i class="${getToastIcon(type)} text-lg"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="flex-shrink-0 text-lg hover:opacity-70">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => toast.remove(), 500);
+            }, 5000);
+        }
+
+        function getToastClasses(type) {
+            const classes = {
+                success: 'bg-green-500 text-white',
+                error: 'bg-red-500 text-white',
+                info: 'bg-blue-500 text-white',
+                warning: 'bg-yellow-500 text-white'
+            };
+            return classes[type] || classes.info;
+        }
+
+        function getToastIcon(type) {
+            const icons = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                info: 'fas fa-info-circle',
+                warning: 'fas fa-exclamation-triangle'
+            };
+            return icons[type] || icons.info;
+        }
+
+        // Global CSRF token handling
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Set CSRF token for all AJAX requests
+        function setupCSRF() {
+            const csrftoken = getCookie('csrftoken');
+            if (csrftoken) {
+                // Set up CSRF token for jQuery if available
+                if (typeof $ !== 'undefined') {
+                    $.ajaxSetup({
+                        beforeSend: function(xhr, settings) {
+                            if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+                                xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                            }
+                        }
+                    });
+                }
+                
+                // Set up for fetch API
+                const originalFetch = window.fetch;
+                window.fetch = function(url, options = {}) {
+                    if (options.method && options.method.toUpperCase() !== 'GET') {
+                        options.headers = options.headers || {};
+                        if (!options.headers['X-CSRFToken']) {
+                            options.headers['X-CSRFToken'] = csrftoken;
+                        }
+                    }
+                    return originalFetch(url, options);
+                };
+            }
+        }
+
+        // Initialize CSRF setup when DOM is ready
+        document.addEventListener('DOMContentLoaded', setupCSRF);
+    </script>
+</body>
+</html>

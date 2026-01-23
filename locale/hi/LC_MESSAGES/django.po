@@ -1,0 +1,158 @@
+# KrishiMitra Hindi Translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+# Navigation
+msgid "Home"
+msgstr "होम"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "AI Status"
+msgstr "AI स्थिति"
+
+msgid "Language"
+msgstr "भाषा"
+
+# Upload Page
+msgid "Upload Leaf Image for Disease Detection"
+msgstr "रोग की पहचान के लिए पत्ती की तस्वीर अपलोड करें"
+
+msgid "Take a photo of a leaf or upload an existing image to detect potential diseases."
+msgstr "संभावित बीमारियों का पता लगाने के लिए पत्ती की तस्वीर लें या मौजूदा तस्वीर अपलोड करें।"
+
+msgid "Select Leaf Image"
+msgstr "पत्ती की तस्वीर चुनें"
+
+msgid "Analyze Crop Health"
+msgstr "फसल स्वास्थ्य का विश्लेषण करें"
+
+# Admin Dashboard
+msgid "Admin Dashboard"
+msgstr "प्रशासक डैशबोर्ड"
+
+msgid "KrishiMitra Analytics & Monitoring Center"
+msgstr "कृषिमित्र विश्लेषण और निगरानी केंद्र"
+
+msgid "Total Analysis"
+msgstr "कुल विश्लेषण"
+
+msgid "Images Processed"
+msgstr "प्रसंस्कृत छवियां"
+
+msgid "Disease Rate"
+msgstr "रोग दर"
+
+msgid "diseased plants"
+msgstr "रोगग्रस्त पौधे"
+
+msgid "High Confidence"
+msgstr "उच्च विश्वास"
+
+msgid "predictions >80%"
+msgstr "80% से अधिक भविष्यवाणियां"
+
+msgid "Daily Average"  
+msgstr "दैनिक औसत"
+
+msgid "analyses per day"
+msgstr "प्रति दिन विश्लेषण"
+
+msgid "Disease Distribution"
+msgstr "रोग वितरण"
+
+msgid "Weekly Usage Trend"  
+msgstr "साप्ताहिक उपयोग प्रवृत्ति"
+
+msgid "AI Model Status"
+msgstr "AI मॉडल स्थिति"
+
+msgid "Model Type"
+msgstr "मॉडल प्रकार"
+
+msgid "Active"
+msgstr "सक्रिय"
+
+msgid "Inactive"
+msgstr "निष्क्रिय"
+
+msgid "Performance Metrics"
+msgstr "प्रदर्शन मेट्रिक्स"
+
+msgid "Total Predictions"
+msgstr "कुल भविष्यवाणियां"
+
+msgid "Confidence Levels"
+msgstr "विश्वास स्तर"
+
+msgid "System Health"
+msgstr "सिस्टम स्वास्थ्य"
+
+msgid "CPU Usage"
+msgstr "CPU उपयोग"
+
+msgid "Memory Usage"
+msgstr "मेमोरी उपयोग"
+
+msgid "Disk Usage"
+msgstr "डिस्क उपयोग"
+
+msgid "Recent Activity"
+msgstr "हाल की गतिविधि"
+
+msgid "Date"
+msgstr "दिनांक"
+
+msgid "Images Analyzed"
+msgstr "विश्लेषित छवियां"
+
+msgid "Trend"
+msgstr "प्रवृत्ति"
+
+msgid "High"
+msgstr "उच्च"
+
+msgid "Medium"
+msgstr "मध्यम"
+
+msgid "Low"
+msgstr "कम"
+
+msgid "Admin Actions"
+msgstr "प्रशासक कार्य"
+
+msgid "Trigger Model Training"
+msgstr "मॉडल प्रशिक्षण शुरू करें"
+
+msgid "Model Configuration"
+msgstr "मॉडल कॉन्फ़िगरेशन"
+
+msgid "Refresh Data"
+msgstr "डेटा रीफ्रेश करें"
+
+msgid "Daily Usage"
+msgstr "दैनिक उपयोग"
+
+msgid "Last Updated"
+msgstr "अंतिम बार अपडेट किया गया"
+
+msgid "All Time"
+msgstr "सभी समय"
+
+msgid "Last 7 Days"
+msgstr "पिछले 7 दिन"
+
+msgid "Peak Day"
+msgstr "चरम दिन"
+
+msgid "Total This Week"
+msgstr "इस सप्ताह कुल"
+
+msgid "KrishiMitra - AI-Powered Crop Health Assistant"
+msgstr "कृषिमित्र - AI-संचालित फसल स्वास्थ्य सहायक"
+
+msgid "Admin Dashboard - KrishiMitra"
+msgstr "प्रशासक डैशबोर्ड - कृषिमित्र"

@@ -1,0 +1,635 @@
+# KrishiMitra - Comprehensive Marathi Translations for Farmers
+# सरळ मराठी भाषांतर
+msgid ""
+msgstr ""
+"Project-Id-Version: KrishiMitra 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-19 12:00+0530\n"
+"PO-Revision-Date: 2026-01-19 12:00+0530\n"
+"Last-Translator: KrishiMitra Team\n"
+"Language-Team: Marathi\n"
+"Language: mr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# ============================================
+# NAVIGATION
+# ============================================
+
+msgid "Home"
+msgstr "मुख्यपान"
+
+msgid "KrishiBot"
+msgstr "कृषीबॉट"
+
+msgid "My Dashboard"
+msgstr "माझे डॅशबोर्ड"
+
+msgid "Admin Dashboard"
+msgstr "व्यवस्थापक डॅशबोर्ड"
+
+msgid "Logout"
+msgstr "बाहेर पडा"
+
+msgid "Login"
+msgstr "आत या"
+
+msgid "AI Status"
+msgstr "यंत्र स्थिती"
+
+msgid "About Us"
+msgstr "आमच्याबद्दल"
+
+msgid "Language"
+msgstr "भाषा"
+
+# ============================================
+# UPLOAD PAGE - STATS CARDS
+# ============================================
+
+msgid "AI Accuracy"
+msgstr "यंत्र अचूकता"
+
+msgid "Disease Types"
+msgstr "रोग प्रकार"
+
+msgid "Detection Time"
+msgstr "तपासणी वेळ"
+
+msgid "Farmers Helped"
+msgstr "शेतकऱ्यांना मदत"
+
+# ============================================
+# PAGE TITLES
+# ============================================
+
+msgid "KrishiMitra - AI-Powered Crop Health Assistant"
+msgstr "कृषीमित्र - तुमचा शेती सल्लागार"
+
+msgid "Upload Image - KrishiMitra"
+msgstr "फोटो अपलोड करा - कृषीमित्र"
+
+msgid "Analysis Results - KrishiMitra"
+msgstr "निकाल - कृषीमित्र"
+
+msgid "Admin Dashboard - KrishiMitra"
+msgstr "व्यवस्थापक डॅशबोर्ड - कृषीमित्र"
+
+# ============================================
+# UPLOAD PAGE
+# ============================================
+
+msgid "AI Disease Detection"
+msgstr "रोग शोधणे"
+
+msgid "Advanced AI-Powered Crop Health Analysis"
+msgstr "यंत्राने पीक तपासणी"
+
+msgid "Upload a leaf image and get instant disease detection with personalized treatment recommendations powered by our hybrid deep learning model"
+msgstr "पानाचा फोटो अपलोड करा आणि लगेच रोग शोधा. आम्ही उपचार सल्ला देतो."
+
+msgid "Accuracy"
+msgstr "अचूकता"
+
+msgid "Disease Types"
+msgstr "रोगाचे प्रकार"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
+msgid "Languages"
+msgstr "भाषा"
+
+msgid "Upload Leaf Image"
+msgstr "पानाचा फोटो अपलोड करा"
+
+msgid "Take a photo or select an image for instant AI analysis"
+msgstr "फोटो काढा किंवा निवडा - लगेच तपासणी होईल"
+
+msgid "Click to select or drag & drop"
+msgstr "निवडण्यासाठी क्लिक करा किंवा ओढा"
+
+msgid "Support for JPG, PNG, JPEG, GIF files up to 5MB"
+msgstr "JPG, PNG, JPEG, GIF फोटो (5MB पर्यंत)"
+
+msgid "or"
+msgstr "किंवा"
+
+msgid "Take a photo using camera"
+msgstr "कॅमेऱ्याने फोटो काढा"
+
+msgid "Take Photo"
+msgstr "फोटो काढा"
+
+msgid "Browse and select image files"
+msgstr "फोटो निवडा"
+
+msgid "Browse Files"
+msgstr "फाईल निवडा"
+
+msgid "Remove Image"
+msgstr "फोटो काढून टाका"
+
+msgid "Change Image"
+msgstr "फोटो बदला"
+
+msgid "Analyze Crop Health"
+msgstr "पीक तपासणी करा"
+
+msgid "Uploading..."
+msgstr "अपलोड होत आहे..."
+
+msgid "Analyzing..."
+msgstr "तपासत आहे..."
+
+msgid "Processing your image with AI"
+msgstr "फोटो तपासत आहे"
+
+msgid "How It Works"
+msgstr "कसे काम करते"
+
+msgid "Upload"
+msgstr "अपलोड करा"
+
+msgid "Take or select a leaf photo"
+msgstr "पानाचा फोटो काढा किंवा निवडा"
+
+msgid "AI Analysis"
+msgstr "यंत्र तपासणी"
+
+msgid "Our advanced AI detects diseases"
+msgstr "आमचे यंत्र रोग शोधते"
+
+msgid "Results"
+msgstr "निकाल"
+
+msgid "Get detailed diagnosis & treatment"
+msgstr "संपूर्ण निकाल व उपचार"
+
+msgid "Why Choose KrishiMitra"
+msgstr "कृषीमित्र का निवडावे"
+
+msgid "Accurate Detection"
+msgstr "अचूक शोध"
+
+msgid "Hybrid deep learning model ensures high accuracy in disease identification"
+msgstr "आमचे यंत्र अचूकपणे रोग शोधते"
+
+msgid "Fast Results"
+msgstr "लवकर निकाल"
+
+msgid "Get instant disease detection results within seconds of uploading"
+msgstr "काही सेकंदात निकाल मिळतो"
+
+msgid "Treatment Plans"
+msgstr "उपचार योजना"
+
+msgid "Receive personalized treatment recommendations for detected diseases"
+msgstr "रोगासाठी उपचार सल्ला मिळतो"
+
+msgid "24/7 Availability"
+msgstr "24/7 उपलब्ध"
+
+msgid "Access crop health analysis anytime, anywhere at your convenience"
+msgstr "कधीही कुठेही वापरा"
+
+msgid "Supported Crops & Diseases"
+msgstr "आम्ही कोणते पीक तपासतो"
+
+msgid "Tomato Diseases"
+msgstr "टोमॅटोचे रोग"
+
+msgid "Early Blight, Late Blight, Leaf Spot, Mosaic Virus, and more"
+msgstr "अर्ली ब्लाइट, लेट ब्लाइट, लीफ स्पॉट, मोज़ेक वायरस"
+
+msgid "Potato Diseases"
+msgstr "बटाट्याचे रोग"
+
+msgid "Early Blight, Late Blight, Virus infections"
+msgstr "अर्ली ब्लाइट, लेट ब्लाइट, वायरस"
+
+msgid "Pepper Diseases"
+msgstr "मिरचीचे रोग"
+
+msgid "Bacterial Spot, Leaf Blight, Mosaic"
+msgstr "बॅक्टेरियल स्पॉट, लीफ ब्लाइट, मोज़ेक"
+
+msgid "Multi-Crop Support"
+msgstr "अनेक पिकांसाठी"
+
+msgid "Strawberry, Grape, Corn, Soybean diseases"
+msgstr "स्ट्रॉबेरी, द्राक्ष, कॉर्न, सोयाबीन"
+
+msgid "Ready to Get Started?"
+msgstr "सुरू करायचे आहे का?"
+
+msgid "Upload Your Leaf Image Now"
+msgstr "आता पानाचा फोटो अपलोड करा"
+
+msgid "Get Instant Analysis"
+msgstr "लगेच तपासणी मिळवा"
+
+# ============================================
+# RESULT PAGE
+# ============================================
+
+msgid "विश्लेषण परिणाम"
+msgstr "तपासणीचा निकाल"
+
+msgid "Analysis Complete"
+msgstr "तपासणी पूर्ण झाली"
+
+msgid "AI-Powered Crop Health Assessment"
+msgstr "यंत्राने केलेली पीक तपासणी"
+
+msgid "Complete analysis with detailed diagnosis and personalized treatment recommendations"
+msgstr "संपूर्ण माहिती आणि उपचार सल्ला"
+
+msgid "Confidence"
+msgstr "खात्री"
+
+msgid "Status"
+msgstr "स्थिती"
+
+msgid "Analyzed"
+msgstr "तपासले"
+
+msgid "Crop Health"
+msgstr "पीक आरोग्य"
+
+msgid "Uploaded Image"
+msgstr "तुमचा फोटो"
+
+msgid "Uploaded:"
+msgstr "अपलोड केले:"
+
+msgid "Click image to enlarge"
+msgstr "मोठा पाहण्यासाठी क्लिक करा"
+
+msgid "Download"
+msgstr "डाउनलोड करा"
+
+msgid "Share"
+msgstr "शेअर करा"
+
+msgid "AI Diagnosis"
+msgstr "यंत्राचा निकाल"
+
+msgid "Confidence:"
+msgstr "खात्री:"
+
+msgid "Excellent"
+msgstr "खूप चांगले"
+
+msgid "Moderate"
+msgstr "साधारण"
+
+msgid "Confidence Analysis"
+msgstr "खात्री विश्लेषण"
+
+msgid "< 60% - Uncertain"
+msgstr "< 60% - अनिश्चित"
+
+msgid "60-80% - Moderate"
+msgstr "60-80% - साधारण"
+
+msgid "> 80% - High"
+msgstr "> 80% - उच्च"
+
+msgid "उपचार सुझाव"
+msgstr "उपचार कसा करायचा"
+
+msgid "Treatment Recommendations"
+msgstr "उपचार सल्ला"
+
+msgid "Copy Treatment"
+msgstr "उपचार कॉपी करा"
+
+msgid "Print"
+msgstr "प्रिंट करा"
+
+msgid "AI मॉडेल प्रदर्शन"
+msgstr "यंत्र कामगिरी"
+
+msgid "Model Performance"
+msgstr "यंत्र कामगिरी"
+
+msgid "Model Accuracy"
+msgstr "यंत्र अचूकता"
+
+msgid "Training Updates"
+msgstr "प्रशिक्षण अपडेट"
+
+msgid "Model Status"
+msgstr "यंत्र स्थिती"
+
+msgid "View Detailed Analytics"
+msgstr "संपूर्ण माहिती पहा"
+
+# ============================================
+# TREATMENT RECOMMENDATIONS
+# ============================================
+
+msgid "Disease Name"
+msgstr "रोगाचे नाव"
+
+msgid "Reasons of Disease"
+msgstr "रोग का होतो"
+
+msgid "Symptoms"
+msgstr "लक्षणे"
+
+msgid "Chemical Pesticide"
+msgstr "रासायनिक औषध"
+
+msgid "Organic / Natural Remedy"
+msgstr "नैसर्गिक उपाय"
+
+msgid "Long-Term Prevention"
+msgstr "पुढे रोग टाळा"
+
+msgid "⚠️ Use chemical pesticides responsibly. Follow dosage instructions carefully and wear protective equipment."
+msgstr "⚠️ रासायनिक औषध काळजीपूर्वक वापरा. सुरक्षा साधने वापरा."
+
+msgid "✓ Eco-friendly solution. Safe for environment, beneficial insects, and long-term soil health."
+msgstr "✓ नैसर्गिक उपाय. पर्यावरण व जमिनीसाठी सुरक्षित."
+
+msgid "Copy All Recommendations"
+msgstr "सर्व सल्ले कॉपी करा"
+
+msgid "Download PDF"
+msgstr "PDF डाउनलोड करा"
+
+msgid "✓ RECOMMENDED"
+msgstr "✓ शिफारशीत"
+
+# ============================================
+# DASHBOARD
+# ============================================
+
+msgid "KrishiMitra Analytics & Monitoring Center"
+msgstr "कृषीमित्र विश्लेषण केंद्र"
+
+msgid "Total Analysis"
+msgstr "एकूण तपासणी"
+
+msgid "Images Processed"
+msgstr "फोटो तपासले"
+
+msgid "Disease Rate"
+msgstr "रोगाचा दर"
+
+msgid "diseased plants"
+msgstr "आजारी झाडे"
+
+msgid "High Confidence"
+msgstr "खात्रीपूर्वक"
+
+msgid "predictions >80%"
+msgstr "80% पेक्षा जास्त"
+
+msgid "Daily Average"
+msgstr "दररोज सरासरी"
+
+msgid "analyses per day"
+msgstr "दिवसाला तपासणी"
+
+msgid "Disease Distribution"
+msgstr "रोग वितरण"
+
+msgid "Weekly Usage Trend"
+msgstr "आठवड्याचा ट्रेंड"
+
+msgid "AI Model Status"
+msgstr "यंत्र स्थिती"
+
+msgid "Model Type"
+msgstr "यंत्र प्रकार"
+
+msgid "Active"
+msgstr "चालू आहे"
+
+msgid "Inactive"
+msgstr "बंद आहे"
+
+msgid "Performance Metrics"
+msgstr "कामगिरी मापन"
+
+msgid "Total Predictions"
+msgstr "एकूण अंदाज"
+
+msgid "Confidence Levels"
+msgstr "खात्री पातळी"
+
+msgid "System Health"
+msgstr "सिस्टम आरोग्य"
+
+msgid "CPU Usage"
+msgstr "CPU वापर"
+
+msgid "Memory Usage"
+msgstr "मेमरी वापर"
+
+msgid "Disk Usage"
+msgstr "डिस्क वापर"
+
+msgid "Recent Activity"
+msgstr "अलीकडील क्रिया"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Images Analyzed"
+msgstr "फोटो तपासले"
+
+msgid "Trend"
+msgstr "ट्रेंड"
+
+msgid "High"
+msgstr "जास्त"
+
+msgid "Medium"
+msgstr "मध्यम"
+
+msgid "Low"
+msgstr "कमी"
+
+msgid "Admin Actions"
+msgstr "व्यवस्थापक क्रिया"
+
+msgid "Trigger Model Training"
+msgstr "मॉडेल प्रशिक्षण सुरू करा"
+
+msgid "Model Configuration"
+msgstr "मॉडेल सेटिंग"
+
+msgid "Refresh Data"
+msgstr "माहिती ताजी करा"
+
+msgid "Daily Usage"
+msgstr "दररोजचा वापर"
+
+msgid "Last Updated"
+msgstr "शेवटचे अपडेट"
+
+msgid "All Time"
+msgstr "सर्व वेळ"
+
+msgid "Last 7 Days"
+msgstr "गेले 7 दिवस"
+
+msgid "Peak Day"
+msgstr "सर्वाधिक दिवस"
+
+msgid "Total This Week"
+msgstr "या आठवड्यात एकूण"
+
+# ============================================
+# CHATBOT
+# ============================================
+
+msgid "KrishiBot - AI Farming Assistant"
+msgstr "कृषीबॉट - शेती सल्लागार"
+
+msgid "Ask me anything about farming"
+msgstr "शेतीबद्दल काहीही विचारा"
+
+msgid "Type your question..."
+msgstr "तुमचा प्रश्न टाइप करा..."
+
+msgid "Send"
+msgstr "पाठवा"
+
+msgid "Quick Questions"
+msgstr "त्वरित प्रश्न"
+
+msgid "How to control pests?"
+msgstr "किडीशिवाय पीक कसे करायचे?"
+
+msgid "Best fertilizer for tomatoes?"
+msgstr "टोमॅटोसाठी कोणते खत चांगले?"
+
+msgid "When to water crops?"
+msgstr "पीक कधी पाणी द्यायचे?"
+
+msgid "Soil testing methods?"
+msgstr "जमीन कशी तपासायची?"
+
+# ============================================
+# COMMON TERMS
+# ============================================
+
+msgid "Loading"
+msgstr "लोड होत आहे"
+
+msgid "Processing"
+msgstr "प्रक्रिया सुरू आहे"
+
+msgid "Success"
+msgstr "यशस्वी"
+
+msgid "Error"
+msgstr "त्रुटी"
+
+msgid "Warning"
+msgstr "चेतावणी"
+
+msgid "Info"
+msgstr "माहिती"
+
+msgid "Yes"
+msgstr "होय"
+
+msgid "No"
+msgstr "नाही"
+
+msgid "Cancel"
+msgstr "रद्द करा"
+
+msgid "Save"
+msgstr "जतन करा"
+
+msgid "Delete"
+msgstr "हटवा"
+
+msgid "Edit"
+msgstr "संपादित करा"
+
+msgid "View"
+msgstr "पहा"
+
+msgid "Back"
+msgstr "परत"
+
+msgid "Next"
+msgstr "पुढे"
+
+msgid "Previous"
+msgstr "मागे"
+
+msgid "Close"
+msgstr "बंद करा"
+
+msgid "Open"
+msgstr "उघडा"
+
+msgid "Search"
+msgstr "शोधा"
+
+msgid "Filter"
+msgstr "फिल्टर करा"
+
+msgid "Sort"
+msgstr "क्रमवारी लावा"
+
+msgid "Export"
+msgstr "एक्स्पोर्ट करा"
+
+msgid "Import"
+msgstr "इम्पोर्ट करा"
+
+msgid "Settings"
+msgstr "सेटिंग्ज"
+
+msgid "Help"
+msgstr "मदत"
+
+msgid "About"
+msgstr "विषयी"
+
+msgid "Contact"
+msgstr "संपर्क"
+
+# ============================================
+# FOOTER
+# ============================================
+
+msgid "© 2026 KrishiMitra. All rights reserved."
+msgstr "© 2026 कृषीमित्र. सर्व हक्क राखीव."
+
+msgid "Built with ❤️ for Indian Farmers"
+msgstr "भारतीय शेतकऱ्यांसाठी ❤️ ने बनवले"
+
+msgid "Empowering Indian Agriculture with AI"
+msgstr "कृत्रिम बुद्धिमत्तेने शेतीला बळकटी"
+
+# ============================================
+# MESSAGES
+# ============================================
+
+msgid "Upload successful"
+msgstr "फोटो यशस्वीरित्या अपलोड झाला"
+
+msgid "Analysis complete"
+msgstr "तपासणी पूर्ण झाली"
+
+msgid "Image uploaded successfully!"
+msgstr "फोटो अपलोड झाला!"
+
+msgid "Please wait while we analyze your image"
+msgstr "कृपया थांबा, तपासत आहोत"
+
+msgid "Detection complete"
+msgstr "शोध पूर्ण झाला"

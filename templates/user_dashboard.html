@@ -1,0 +1,446 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Farmer Dashboard - KrishiMitra" %}{% endblock %}
+
+{% block content %}
+<!-- Farmer Dashboard -->
+<div class="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-emerald-50">
+    <!-- Header -->
+    <div class="bg-white shadow-lg mb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">
+                        {% trans "Welcome back" %}, {{ user.first_name|default:user.username }}! 👨‍🌾
+                    </h1>
+                    <p class="text-gray-600 mt-1">{% trans "Monitor your farm's health and get AI-powered insights" %}</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-green-100 px-4 py-2 rounded-lg">
+                        <span class="text-sm font-medium text-green-800">{% trans "Farm Status: Active" %}</span>
+                    </div>
+                    <button onclick="refreshData()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors duration-300">
+                        <i class="fas fa-sync-alt mr-2"></i>{% trans "Refresh" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Total Farm Area -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center">
+                    <div class="p-3 bg-green-100 rounded-lg">
+                        <i class="fas fa-seedling text-2xl text-green-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">{% trans "Total Farm Area" %}</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ total_area|default:"5.2" }} {% trans "acres" %}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active IoT Devices -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center">
+                    <div class="p-3 bg-blue-100 rounded-lg">
+                        <i class="fas fa-camera text-2xl text-blue-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">{% trans "IoT Devices" %}</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ active_devices|default:"3" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Score -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center">
+                    <div class="p-3 bg-emerald-100 rounded-lg">
+                        <i class="fas fa-heart text-2xl text-emerald-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">{% trans "Farm Health" %}</p>
+                        <p class="text-2xl font-bold text-emerald-600">{{ farm_health|default:"87" }}%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Alerts -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center">
+                    <div class="p-3 bg-orange-100 rounded-lg">
+                        <i class="fas fa-exclamation-triangle text-2xl text-orange-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">{% trans "Active Alerts" %}</p>
+                        <p class="text-2xl font-bold text-orange-600">{{ active_alerts|default:"2" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Real-time IoT Monitoring -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-900">
+                                <i class="fas fa-wifi text-blue-500 mr-2"></i>{% trans "Real-time IoT Monitoring" %}
+                            </h3>
+                            <button onclick="toggleMonitoring()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm transition-colors duration-300">
+                                <i class="fas fa-play mr-2"></i>{% trans "Start Live Feed" %}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <!-- IoT Device Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- ESP32 Camera 1 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow duration-300">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="font-semibold text-gray-800">ESP32 Camera #1</h4>
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        {% trans "Online" %}
+                                    </span>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center mb-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-camera text-3xl text-gray-400 mb-2"></i>
+                                        <p class="text-sm text-gray-600">{% trans "Field A - Sector 1" %}</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>{% trans "Last capture: 2 min ago" %}</span>
+                                    <span>{% trans "Battery: 89%" %}</span>
+                                </div>
+                                <button onclick="viewLiveFeed('camera1')" class="w-full mt-2 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg text-sm transition-colors duration-300">
+                                    {% trans "View Live Feed" %}
+                                </button>
+                            </div>
+
+                            <!-- ESP32 Camera 2 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow duration-300">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="font-semibold text-gray-800">ESP32 Camera #2</h4>
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        {% trans "Online" %}
+                                    </span>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center mb-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-camera text-3xl text-gray-400 mb-2"></i>
+                                        <p class="text-sm text-gray-600">{% trans "Field B - Sector 2" %}</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>{% trans "Last capture: 5 min ago" %}</span>
+                                    <span>{% trans "Battery: 76%" %}</span>
+                                </div>
+                                <button onclick="viewLiveFeed('camera2')" class="w-full mt-2 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg text-sm transition-colors duration-300">
+                                    {% trans "View Live Feed" %}
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Add Device Button -->
+                        <div class="mt-6 text-center">
+                            <button onclick="addNewDevice()" class="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-plus mr-2"></i>{% trans "Add New ESP32 Camera" %}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Farm Analytics -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-900">
+                            <i class="fas fa-chart-line text-purple-500 mr-2"></i>{% trans "Farm Analytics" %}
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <!-- Chart Container -->
+                        <div class="mb-6">
+                            <canvas id="farmHealthChart" width="400" height="200"></canvas>
+                        </div>
+
+                        <!-- Disease Detection Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="text-center p-4 bg-green-50 rounded-lg">
+                                <div class="text-2xl font-bold text-green-600">78%</div>
+                                <div class="text-sm text-gray-600">{% trans "Healthy Plants" %}</div>
+                            </div>
+                            <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                                <div class="text-2xl font-bold text-yellow-600">15%</div>
+                                <div class="text-sm text-gray-600">{% trans "Early Stage Disease" %}</div>
+                            </div>
+                            <div class="text-center p-4 bg-red-50 rounded-lg">
+                                <div class="text-2xl font-bold text-red-600">7%</div>
+                                <div class="text-sm text-gray-600">{% trans "Requires Treatment" %}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Recent Disease Detections -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-900">
+                            <i class="fas fa-bug text-red-500 mr-2"></i>{% trans "Recent Detections" %}
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <!-- Detection Item -->
+                            <div class="flex items-center p-3 bg-red-50 rounded-lg border border-red-200">
+                                <div class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                                </div>
+                                <div class="ml-3 flex-1">
+                                    <p class="text-sm font-medium text-red-800">{% trans "Late Blight Detected" %}</p>
+                                    <p class="text-xs text-red-600">{% trans "Field A - 15 min ago" %}</p>
+                                    <p class="text-xs text-red-500">{% trans "Confidence: 89%" %}</p>
+                                </div>
+                            </div>
+
+                            <!-- Detection Item -->
+                            <div class="flex items-center p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                                <div class="flex-shrink-0 w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-exclamation-circle text-yellow-600"></i>
+                                </div>
+                                <div class="ml-3 flex-1">
+                                    <p class="text-sm font-medium text-yellow-800">{% trans "Early Stage Rust" %}</p>
+                                    <p class="text-xs text-yellow-600">{% trans "Field B - 1 hour ago" %}</p>
+                                    <p class="text-xs text-yellow-500">{% trans "Confidence: 76%" %}</p>
+                                </div>
+                            </div>
+
+                            <!-- Healthy Detection -->
+                            <div class="flex items-center p-3 bg-green-50 rounded-lg border border-green-200">
+                                <div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-green-600"></i>
+                                </div>
+                                <div class="ml-3 flex-1">
+                                    <p class="text-sm font-medium text-green-800">{% trans "Healthy Plants" %}</p>
+                                    <p class="text-xs text-green-600">{% trans "Field C - 2 hours ago" %}</p>
+                                    <p class="text-xs text-green-500">{% trans "Confidence: 94%" %}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="w-full mt-4 text-center text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors duration-300">
+                            {% trans "View All Detections" %} →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-900">
+                            <i class="fas fa-bolt text-yellow-500 mr-2"></i>{% trans "Quick Actions" %}
+                        </h3>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <button onclick="captureImage()" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-medium transition-colors duration-300">
+                            <i class="fas fa-camera mr-2"></i>{% trans "Capture & Analyze" %}
+                        </button>
+                        <button onclick="viewReports()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-medium transition-colors duration-300">
+                            <i class="fas fa-chart-bar mr-2"></i>{% trans "View Reports" %}
+                        </button>
+                        <button onclick="manageDevices()" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-3 rounded-lg font-medium transition-colors duration-300">
+                            <i class="fas fa-cog mr-2"></i>{% trans "Manage Devices" %}
+                        </button>
+                        <button onclick="getRecommendations()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium transition-colors duration-300">
+                            <i class="fas fa-lightbulb mr-2"></i>{% trans "Get Recommendations" %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live Feed Modal -->
+<div id="liveFeedModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-full overflow-hidden">
+        <div class="flex items-center justify-between p-6 border-b border-gray-200">
+            <h3 class="text-xl font-bold text-gray-900">{% trans "Live Camera Feed" %}</h3>
+            <button onclick="closeLiveFeed()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div class="p-6">
+            <div class="bg-gray-900 rounded-lg aspect-video flex items-center justify-center">
+                <div class="text-center text-white">
+                    <i class="fas fa-video text-4xl mb-4"></i>
+                    <p>{% trans "Connecting to ESP32 Camera..." %}</p>
+                    <div class="mt-4">
+                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+                        <i class="fas fa-camera mr-2"></i>{% trans "Capture" %}
+                    </button>
+                    <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+                        <i class="fas fa-brain mr-2"></i>{% trans "Analyze" %}
+                    </button>
+                </div>
+                <div class="text-sm text-gray-600">
+                    {% trans "Status: Connected" %} • {% trans "Quality: HD" %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Initialize Farm Health Chart
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('farmHealthChart').getContext('2d');
+    const farmHealthChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Farm Health %',
+                data: [92, 89, 85, 87, 90, 88, 87],
+                borderColor: 'rgb(34, 197, 94)',
+                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                tension: 0.4
+            }, {
+                label: 'Disease Rate %',
+                data: [8, 11, 15, 13, 10, 12, 13],
+                borderColor: 'rgb(239, 68, 68)',
+                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+});
+
+// Dashboard Functions
+function refreshData() {
+    // Add loading animation
+    const refreshBtn = document.querySelector('button[onclick="refreshData()"]');
+    const originalContent = refreshBtn.innerHTML;
+    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>{% trans "Refreshing..." %}';
+    
+    // Simulate data refresh
+    setTimeout(() => {
+        refreshBtn.innerHTML = originalContent;
+        // Show success message
+        showToast('{% trans "Data refreshed successfully!" %}', 'success');
+    }, 2000);
+}
+
+function viewLiveFeed(cameraId) {
+    const modal = document.getElementById('liveFeedModal');
+    modal.classList.remove('hidden');
+    
+    // Simulate connecting to camera
+    setTimeout(() => {
+        showToast(`{% trans "Connected to" %} ${cameraId}`, 'success');
+    }, 1500);
+}
+
+function closeLiveFeed() {
+    const modal = document.getElementById('liveFeedModal');
+    modal.classList.add('hidden');
+}
+
+function addNewDevice() {
+    showToast('{% trans "Redirecting to device registration..." %}', 'info');
+    // Redirect to device registration page
+    setTimeout(() => {
+        window.location.href = '/register-device/';
+    }, 1000);
+}
+
+function captureImage() {
+    showToast('{% trans "Capturing image from all active cameras..." %}', 'info');
+}
+
+function viewReports() {
+    showToast('{% trans "Opening detailed reports..." %}', 'info');
+}
+
+function manageDevices() {
+    showToast('{% trans "Opening device management panel..." %}', 'info');
+}
+
+function getRecommendations() {
+    showToast('{% trans "Generating AI recommendations..." %}', 'info');
+}
+
+function toggleMonitoring() {
+    const btn = document.querySelector('button[onclick="toggleMonitoring()"]');
+    const isStarting = btn.innerHTML.includes('Start');
+    
+    if (isStarting) {
+        btn.innerHTML = '<i class="fas fa-stop mr-2"></i>{% trans "Stop Live Feed" %}';
+        btn.className = btn.className.replace('bg-green-500 hover:bg-green-600', 'bg-red-500 hover:bg-red-600');
+        showToast('{% trans "Live monitoring started" %}', 'success');
+    } else {
+        btn.innerHTML = '<i class="fas fa-play mr-2"></i>{% trans "Start Live Feed" %}';
+        btn.className = btn.className.replace('bg-red-500 hover:bg-red-600', 'bg-green-500 hover:bg-green-600');
+        showToast('{% trans "Live monitoring stopped" %}', 'info');
+    }
+}
+
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    const colors = {
+        success: 'bg-green-500',
+        error: 'bg-red-500',
+        info: 'bg-blue-500',
+        warning: 'bg-yellow-500'
+    };
+    
+    toast.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300`;
+    toast.textContent = message;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.transform = 'translateX(0)';
+    }, 100);
+    
+    setTimeout(() => {
+        toast.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+            document.body.removeChild(toast);
+        }, 300);
+    }, 3000);
+}
+</script>
+{% endblock %}

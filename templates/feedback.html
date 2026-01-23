@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🎯 Help Us Improve - Prediction Feedback</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Display the image and prediction -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <img src="{{ leaf_image.image.url }}" class="img-fluid rounded" alt="Uploaded leaf">
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Our Prediction:</h6>
+                            <div class="alert alert-info">
+                                <strong>{{ leaf_image.result }}</strong>
+                                <br>
+                                <small>Confidence: {{ leaf_image.confidence|floatformat:1 }}%</small>
+                            </div>
+                            
+                            {% if leaf_image.user_corrected_label %}
+                                <div class="alert alert-success">
+                                    <strong>✅ Corrected to: {{ leaf_image.user_corrected_label }}</strong>
+                                    <br>
+                                    <small>Thank you for your feedback!</small>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if not leaf_image.user_corrected_label %}
+                        <h6>Is our prediction correct?</h6>
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <!-- Correct prediction button -->
+                            <div class="mb-3">
+                                <button type="submit" name="is_correct" value="true" class="btn btn-success btn-lg me-2">
+                                    ✅ Yes, the prediction is correct
+                                </button>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <p class="text-muted">OR</p>
+                            </div>
+                            
+                            <!-- Correction section -->
+                            <div class="mb-3">
+                                <label for="correct_label" class="form-label">
+                                    <strong>❌ No, the correct diagnosis is:</strong>
+                                </label>
+                                <select class="form-select" name="correct_label" id="correct_label">
+                                    <option value="">Select the correct diagnosis...</option>
+                                    {% for class_name in disease_classes %}
+                                        <option value="{{ class_name }}" {% if class_name == leaf_image.result %}selected{% endif %}>
+                                            {{ class_name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-warning btn-lg" onclick="return validateCorrection()">
+                                🔄 Submit Correction
+                            </button>
+                        </form>
+                        
+                        <div class="mt-4">
+                            <div class="alert alert-light">
+                                <h6>🤝 How Your Feedback Helps:</h6>
+                                <ul class="mb-0">
+                                    <li>Your feedback directly improves our AI model</li>
+                                    <li>Confirmed correct predictions strengthen the model's confidence</li>
+                                    <li>Corrections help the model learn from mistakes</li>
+                                    <li>Every 10 user contributions trigger automatic model improvement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'upload_image' %}" class="btn btn-primary">
+                            📸 Upload Another Image
+                        </a>
+                        <a href="{% url 'result_page' pk=leaf_image.pk %}" class="btn btn-secondary">
+                            ← Back to Results
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function validateCorrection() {
+    const correctLabel = document.getElementById('correct_label').value;
+    if (!correctLabel) {
+        alert('Please select the correct diagnosis before submitting.');
+        return false;
+    }
+    return confirm('Are you sure this is the correct diagnosis? Your feedback will help improve our model.');
+}
+</script>
+{% endblock %}

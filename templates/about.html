@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}About Us - Team SAAMARTHYA{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="relative bg-gradient-to-br from-krishi-600 via-krishi-700 to-accent-600 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-krishi-900/30"></div>
+    
+    <div class="relative container mx-auto px-4 py-24 text-center">
+        <div data-aos="fade-down">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 drop-shadow-2xl">
+                Team <span class="text-accent-300">SAAMARTHYA</span>
+            </h1>
+            <div class="inline-block bg-white/10 backdrop-blur-sm px-8 py-4 rounded-full border-2 border-accent-300/50 mb-8">
+                <p class="text-xl md:text-2xl font-semibold italic text-accent-200">
+                    <i class="fas fa-quote-left text-sm mr-2"></i>
+                    Turning Challenges into Solutions
+                    <i class="fas fa-quote-right text-sm ml-2"></i>
+                </p>
+            </div>
+            <p class="text-lg md:text-xl text-krishi-100 max-w-3xl mx-auto leading-relaxed">
+                We are a passionate team of developers and innovators dedicated to empowering farmers with AI-powered crop disease detection and sustainable farming solutions.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Decorative Wave -->
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,58.7C960,64,1056,64,1152,58.7C1248,53,1344,43,1392,37.3L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="white"/>
+        </svg>
+    </div>
+</div>
+
+<!-- Mission & Vision Section -->
+<div class="container mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+        <div class="bg-gradient-to-br from-krishi-50 to-white rounded-3xl p-8 shadow-xl border border-krishi-100" data-aos="fade-right">
+            <div class="flex items-center mb-6">
+                <div class="bg-krishi-600 text-white p-4 rounded-2xl">
+                    <i class="fas fa-bullseye text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-krishi-800 ml-4">Our Mission</h2>
+            </div>
+            <p class="text-gray-700 text-lg leading-relaxed">
+                To revolutionize agriculture through cutting-edge AI technology, making crop health monitoring accessible to every farmer. We strive to reduce crop losses and promote sustainable farming practices through early disease detection and expert recommendations.
+            </p>
+        </div>
+        
+        <div class="bg-gradient-to-br from-accent-50 to-white rounded-3xl p-8 shadow-xl border border-accent-100" data-aos="fade-left">
+            <div class="flex items-center mb-6">
+                <div class="bg-accent-600 text-white p-4 rounded-2xl">
+                    <i class="fas fa-eye text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-accent-800 ml-4">Our Vision</h2>
+            </div>
+            <p class="text-gray-700 text-lg leading-relaxed">
+                To become India's most trusted AI-powered agricultural assistant, empowering millions of farmers with intelligent solutions that combine traditional wisdom with modern technology for healthier crops and better yields.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Team Section -->
+<div class="bg-gradient-to-b from-gray-50 to-white py-20">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                Meet Our <span class="text-krishi-600">Team</span>
+            </h2>
+            <p class="text-xl text-gray-600">The minds behind KrishiMitra</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-krishi-600 to-accent-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Team Lead -->
+            <div class="group relative bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:-translate-y-2 lg:col-span-3 lg:max-w-md lg:mx-auto" data-aos="zoom-in" data-aos-delay="100">
+                <div class="absolute top-0 right-0 bg-gradient-to-bl from-krishi-600 to-accent-600 text-white px-6 py-2 rounded-bl-3xl">
+                    <i class="fas fa-crown mr-2"></i>Team Lead
+                </div>
+                <div class="p-8 text-center">
+                    <div class="relative inline-block mb-6">
+                        <div class="w-32 h-32 rounded-full shadow-2xl ring-4 ring-white overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/AtharvKhawale02/Student-Performance/main/performance/Student_Performance/staticfiles/images/ak%20bg.jpg" alt="Atharv Khawale" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-green-500 w-10 h-10 rounded-full border-4 border-white flex items-center justify-center">
+                            <i class="fas fa-check text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Atharv Khawale</h3>
+                    <p class="text-krishi-600 font-semibold mb-3">Full Stack Developer & AI/ML Lead</p>
+                    <p class="text-gray-600 text-sm mb-4 px-4">
+                        Architecting intelligent solutions by seamlessly integrating deep learning models with robust full-stack development
+                    </p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-blue-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-gray-800 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-green-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frontend Developer -->
+            <div class="group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:-translate-y-2" data-aos="zoom-in" data-aos-delay="200">
+                <div class="absolute top-0 right-0 bg-gradient-to-bl from-blue-500 to-blue-600 text-white px-4 py-1 rounded-bl-3xl text-sm">
+                    <i class="fas fa-palette mr-1"></i>Frontend
+                </div>
+                <div class="p-8 text-center">
+                    <div class="relative inline-block mb-6">
+                        <div class="w-28 h-28 rounded-full shadow-xl ring-4 ring-white overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/AtharvKhawale02/Student-Performance/main/performance/Student_Performance/staticfiles/images/Devansh.jpg" alt="Devansh Nandanwar" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Devansh Nandanwar</h3>
+                    <p class="text-blue-600 font-semibold mb-3">Frontend Developer</p>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Crafting beautiful, responsive interfaces that deliver exceptional user experiences
+                    </p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-gray-800 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-github text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-green-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fas fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frontend Support -->
+            <div class="group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:-translate-y-2" data-aos="zoom-in" data-aos-delay="250">
+                <div class="absolute top-0 right-0 bg-gradient-to-bl from-cyan-500 to-cyan-600 text-white px-4 py-1 rounded-bl-3xl text-sm">
+                    <i class="fas fa-code mr-1"></i>UI/UX
+                </div>
+                <div class="p-8 text-center">
+                    <div class="relative inline-block mb-6">
+                        <div class="w-28 h-28 rounded-full shadow-xl ring-4 ring-white overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/AtharvKhawale02/Student-Performance/main/performance/Student_Performance/staticfiles/images/Mayur.png" alt="Mayur Dhawale" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Mayur Dhawale</h3>
+                    <p class="text-cyan-600 font-semibold mb-3">UI/UX Specialist</p>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Enhancing user interactions with intuitive design patterns and seamless workflows
+                    </p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-gray-800 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-github text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-green-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fas fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Developer -->
+            <div class="group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:-translate-y-2" data-aos="zoom-in" data-aos-delay="300">
+                <div class="absolute top-0 right-0 bg-gradient-to-bl from-purple-500 to-purple-600 text-white px-4 py-1 rounded-bl-3xl text-sm">
+                    <i class="fas fa-server mr-1"></i>Backend
+                </div>
+                <div class="p-8 text-center">
+                    <div class="relative inline-block mb-6">
+                        <div class="w-28 h-28 rounded-full shadow-xl ring-4 ring-white overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/AtharvKhawale02/Student-Performance/main/performance/Student_Performance/staticfiles/images/Mukesh.jpg" alt="Mukesh Gole" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Mukesh Gole</h3>
+                    <p class="text-purple-600 font-semibold mb-3">Backend Developer</p>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Building scalable server architecture and robust APIs that power our platform
+                    </p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-gray-800 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-github text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-green-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fas fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Support -->
+            <div class="group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:-translate-y-2 lg:col-start-2" data-aos="zoom-in" data-aos-delay="350">
+                <div class="absolute top-0 right-0 bg-gradient-to-bl from-indigo-500 to-indigo-600 text-white px-4 py-1 rounded-bl-3xl text-sm">
+                    <i class="fas fa-database mr-1"></i>Database
+                </div>
+                <div class="p-8 text-center">
+                    <div class="relative inline-block mb-6">
+                        <div class="w-28 h-28 rounded-full shadow-xl ring-4 ring-white overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/AtharvKhawale02/Student-Performance/main/performance/Student_Performance/staticfiles/images/Priyaal.jpg" alt="Priyaal Gayakwad" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Priyaal Gayakwad</h3>
+                    <p class="text-indigo-600 font-semibold mb-3">Database Engineer</p>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Optimizing data management and ensuring reliable backend infrastructure
+                    </p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-gray-800 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fab fa-github text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-green-600 hover:text-white rounded-full flex items-center justify-center transition-all duration-300">
+                            <i class="fas fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Section -->
+<div class="bg-gradient-to-br from-krishi-600 via-krishi-700 to-accent-700 text-white py-20">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h2>
+            <p class="text-xl text-krishi-100">We'd love to hear from you</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Email -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center hover:bg-white/20 transition-all duration-300 transform hover:scale-105 border border-white/20" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-accent-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Email Us</h3>
+                <p class="text-krishi-100 mb-2">For general inquiries</p>
+                <a href="mailto:saamarthya.team@gmail.com" class="text-accent-300 hover:text-accent-200 font-semibold transition-colors">
+                    saamarthya.team@gmail.com
+                </a>
+            </div>
+
+            <!-- Phone -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center hover:bg-white/20 transition-all duration-300 transform hover:scale-105 border border-white/20" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-accent-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
+                    <i class="fas fa-phone text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Call Us</h3>
+                <p class="text-krishi-100 mb-2">Mon - Fri, 9am - 6pm</p>
+                <a href="tel:+919876543210" class="text-accent-300 hover:text-accent-200 font-semibold transition-colors">
+                    +91 98765 43210
+                </a>
+            </div>
+
+            <!-- Location -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center hover:bg-white/20 transition-all duration-300 transform hover:scale-105 border border-white/20" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-accent-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Visit Us</h3>
+                <p class="text-krishi-100 mb-2">College Campus</p>
+                <p class="text-accent-300 font-semibold">
+                    Maharashtra, India
+                </p>
+            </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="text-center mt-16" data-aos="fade-up" data-aos-delay="400">
+            <p class="text-krishi-100 mb-6 text-lg">Follow us on social media</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#" class="bg-white/10 hover:bg-white hover:text-krishi-600 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 border border-white/20">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                </a>
+                <a href="#" class="bg-white/10 hover:bg-white hover:text-krishi-600 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 border border-white/20">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+                <a href="#" class="bg-white/10 hover:bg-white hover:text-krishi-600 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 border border-white/20">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="bg-white/10 hover:bg-white hover:text-krishi-600 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 border border-white/20">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#" class="bg-white/10 hover:bg-white hover:text-krishi-600 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 border border-white/20">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="bg-white py-16">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto text-center">
+            <div data-aos="zoom-in" data-aos-delay="100">
+                <div class="text-4xl md:text-5xl font-bold text-krishi-600 mb-2">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-800">5</h3>
+                <p class="text-gray-600">Team Members</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="200">
+                <div class="text-4xl md:text-5xl font-bold text-accent-600 mb-2">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-800">1</h3>
+                <p class="text-gray-600">Major Project</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="300">
+                <div class="text-4xl md:text-5xl font-bold text-green-600 mb-2">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-800">Hybrid</h3>
+                <p class="text-gray-600">AI Model</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="400">
+                <div class="text-4xl md:text-5xl font-bold text-blue-600 mb-2">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-800">100%</h3>
+                <p class="text-gray-600">Dedication</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

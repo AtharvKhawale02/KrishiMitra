@@ -1,0 +1,1451 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Analysis Results - KrishiMitra" %}{% endblock %}
+
+{% block content %}
+<!-- Enhanced Hero Section with Success Animation -->
+<div class="relative overflow-hidden bg-gradient-to-br from-krishi-800 via-accent-700 to-krishi-700 rounded-3xl shadow-2xl mb-12" data-aos="fade-up">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-20">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle at 25% 25%, #22c55e 2px, transparent 2px), radial-gradient(circle at 75% 75%, #f59e0b 2px, transparent 2px); background-size: 60px 60px;"></div>
+    </div>
+    
+    <!-- Success Celebration Elements -->
+    <div class="absolute top-4 left-4 w-12 h-12 bg-accent-400/30 rounded-full animate-float"></div>
+    <div class="absolute top-20 right-8 w-8 h-8 bg-krishi-300/40 rounded-full animate-float" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-8 left-16 w-6 h-6 bg-accent-300/35 rounded-full animate-float" style="animation-delay: 2s;"></div>
+    <div class="absolute top-16 left-1/2 w-4 h-4 bg-krishi-400/30 rounded-full animate-float" style="animation-delay: 0.5s;"></div>
+    
+    <div class="relative z-10 text-center text-white px-6 sm:px-12 py-16">
+        <div class="max-w-4xl mx-auto">
+            <!-- Success Icon with Animation -->
+            <div class="mb-8" data-aos="zoom-in" data-aos-delay="100">
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full shadow-2xl mb-6 animate-pulse">
+                    <i class="fas fa-microscope text-4xl text-white"></i>
+                </div>
+                <!-- Check mark overlay for successful analysis -->
+                <div class="absolute -mt-20 ml-16 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+                    <i class="fas fa-check text-white text-sm"></i>
+                </div>
+            </div>
+            
+            <!-- Main Heading -->
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 text-shadow-lg">
+                    <span class="block font-hindi text-accent-200 mb-2">{% trans "विश्लेषण परिणाम" %}</span>
+                    <span class="block text-white">{% trans "Analysis Complete" %}</span>
+                </h1>
+            </div>
+            
+            <!-- Subtitle -->
+            <div data-aos="fade-up" data-aos-delay="300">
+                <p class="text-xl sm:text-2xl font-semibold mb-4 text-krishi-100">
+                    {% trans "AI-Powered Crop Health Assessment" %}
+                </p>
+                <p class="text-lg sm:text-xl text-krishi-200 leading-relaxed max-w-3xl mx-auto">
+                    {% trans "Complete analysis with detailed diagnosis and personalized treatment recommendations" %}
+                </p>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12" data-aos="fade-up" data-aos-delay="400">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+                    <div class="text-2xl font-bold text-accent-300">{{ leaf_image.confidence|floatformat:1 }}%</div>
+                    <div class="text-sm text-krishi-200">{% trans "Confidence" %}</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+                    <div class="text-2xl font-bold text-accent-300">{{ leaf_image.result }}</div>
+                    <div class="text-sm text-krishi-200">{% trans "Status" %}</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+                    <div class="text-2xl font-bold text-accent-300">✓</div>
+                    <div class="text-sm text-krishi-200">{% trans "Analyzed" %}</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+                    <div class="text-2xl font-bold text-accent-300"><i class="fas fa-leaf"></i></div>
+                    <div class="text-sm text-krishi-200">{% trans "Crop Health" %}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Enhanced Main Results Section -->
+<div class="grid lg:grid-cols-3 gap-8 mb-12">
+    <!-- Image Display Panel -->
+    <div class="lg:col-span-1">
+        <div class="bg-white rounded-3xl shadow-2xl border border-krishi-100 overflow-hidden" data-aos="fade-right">
+            <!-- Card Header -->
+            <div class="bg-gradient-to-r from-krishi-50 to-accent-50 px-6 py-4 border-b border-krishi-100">
+                <div class="flex items-center justify-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-krishi-500 to-krishi-600 rounded-xl flex items-center justify-center mr-3">
+                        <i class="fas fa-image text-white"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-krishi-800">{% trans "Uploaded Image" %}</h2>
+                </div>
+            </div>
+            
+            <!-- Image Container -->
+            <div class="p-6">
+                <!-- Disease Spot View Toggle (if disease detected) -->
+                {% if leaf_image.result != 'Healthy' and leaf_image.zoomed_image %}
+                <div class="mb-4 flex justify-center gap-2 bg-krishi-50 p-2 rounded-xl">
+                    <button onclick="switchView('original')" id="btn-original" class="view-toggle-btn px-4 py-2 rounded-lg text-sm font-medium bg-krishi-500 text-white transition-all duration-300">
+                        <i class="fas fa-image mr-1"></i> {% trans "Original" %}
+                    </button>
+                    <button onclick="switchView('annotated')" id="btn-annotated" class="view-toggle-btn px-4 py-2 rounded-lg text-sm font-medium bg-white text-krishi-600 hover:bg-krishi-100 transition-all duration-300">
+                        <i class="fas fa-draw-polygon mr-1"></i> {% trans "Highlighted" %}
+                    </button>
+                    <button onclick="switchView('zoomed')" id="btn-zoomed" class="view-toggle-btn px-4 py-2 rounded-lg text-sm font-medium bg-white text-krishi-600 hover:bg-krishi-100 transition-all duration-300">
+                        <i class="fas fa-search-plus mr-1"></i> {% trans "Zoom on Disease" %}
+                    </button>
+                </div>
+                {% endif %}
+                
+                <div class="relative group">
+                    <!-- Original Image View -->
+                    <div id="view-original" class="image-view-container relative overflow-hidden rounded-2xl border-3 border-krishi-200 bg-gradient-to-br from-krishi-25 to-accent-25 p-4 shadow-inner">
+                        <img src="{{ leaf_image.image.url }}" alt="{% trans 'Uploaded leaf image' %}" 
+                             class="w-full h-auto rounded-xl shadow-lg transition-all duration-500 group-hover:scale-105" 
+                             style="max-height: 300px; object-fit: contain;">
+                        
+                        <!-- Zoom overlay -->
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-xl flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <button onclick="openImageModal('{{ leaf_image.image.url }}')" class="bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-3 shadow-lg transform hover:scale-110 transition-all duration-300">
+                                    <i class="fas fa-search-plus text-krishi-600 text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Annotated Image View (Disease Highlighted) -->
+                    {% if leaf_image.annotated_image %}
+                    <div id="view-annotated" class="image-view-container hidden relative overflow-hidden rounded-2xl border-3 border-red-300 bg-gradient-to-br from-red-25 to-orange-25 p-4 shadow-inner">
+                        <img src="{{ leaf_image.annotated_image.url }}" alt="{% trans 'Disease area highlighted' %}" 
+                             class="w-full h-auto rounded-xl shadow-lg transition-all duration-500 group-hover:scale-105" 
+                             style="max-height: 300px; object-fit: contain;">
+                        
+                        <div class="absolute top-6 left-6 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                            <i class="fas fa-exclamation-triangle mr-1"></i> {% trans "Disease Spot Detected" %}
+                        </div>
+                        
+                        <!-- Zoom overlay -->
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-xl flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <button onclick="openImageModal('{{ leaf_image.annotated_image.url }}')" class="bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-3 shadow-lg transform hover:scale-110 transition-all duration-300">
+                                    <i class="fas fa-search-plus text-krishi-600 text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Zoomed Disease Spot View -->
+                    {% if leaf_image.zoomed_image %}
+                    <div id="view-zoomed" class="image-view-container hidden relative overflow-hidden rounded-2xl border-3 border-orange-300 bg-gradient-to-br from-orange-25 to-yellow-25 p-4 shadow-inner">
+                        <img src="{{ leaf_image.zoomed_image.url }}" alt="{% trans 'Zoomed disease spot' %}" 
+                             class="w-full h-auto rounded-xl shadow-lg transition-all duration-500 group-hover:scale-105" 
+                             style="max-height: 400px; object-fit: contain;">
+                        
+                        <div class="absolute top-6 left-6 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse">
+                            <i class="fas fa-crosshairs mr-1"></i> {% trans "Disease Spot Only" %}
+                        </div>
+                        
+                        <!-- Zoom overlay -->
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-xl flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <button onclick="openImageModal('{{ leaf_image.zoomed_image.url }}')" class="bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-3 shadow-lg transform hover:scale-110 transition-all duration-300">
+                                    <i class="fas fa-search-plus text-krishi-600 text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Image Info -->
+                    <div class="mt-4 space-y-2">
+                        <div class="flex items-center justify-center text-sm text-krishi-600">
+                            <i class="fas fa-clock mr-2 text-accent-500"></i>
+                            <span>{% trans "Uploaded:" %} {{ leaf_image.created_at|date:"M d, Y H:i" }}</span>
+                        </div>
+                        {% if leaf_image.result != 'Healthy' and leaf_image.zoomed_image %}
+                        <div class="flex items-center justify-center text-xs text-orange-600 font-semibold">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <span>{% trans "Click 'Zoom on Disease' to see diseased area only" %}</span>
+                        </div>
+                        {% else %}
+                        <div class="flex items-center justify-center text-xs text-krishi-500">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <span>{% trans "Click image to enlarge" %}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Image Actions -->
+        <div class="mt-6 bg-white rounded-2xl shadow-lg border border-krishi-100 p-4" data-aos="fade-right" data-aos-delay="100">
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="downloadImage()" class="flex items-center justify-center bg-gradient-to-r from-krishi-500 to-krishi-600 text-white py-2 px-4 rounded-xl text-sm font-medium hover:from-krishi-600 hover:to-krishi-700 transition-all duration-300">
+                    <i class="fas fa-download mr-2"></i>
+                    {% trans "Download" %}
+                </button>
+                <button onclick="shareImage()" class="flex items-center justify-center bg-gradient-to-r from-accent-500 to-accent-600 text-white py-2 px-4 rounded-xl text-sm font-medium hover:from-accent-600 hover:to-accent-700 transition-all duration-300">
+                    <i class="fas fa-share mr-2"></i>
+                    {% trans "Share" %}
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Enhanced Results Display Panel -->
+    <div class="lg:col-span-2 space-y-6">
+        <!-- AI Diagnosis Card -->
+        <div class="bg-white rounded-3xl shadow-2xl border border-krishi-100 overflow-hidden" data-aos="fade-left">
+            <!-- Card Header -->
+            <div class="bg-gradient-to-r from-krishi-50 to-accent-50 px-8 py-6 border-b border-krishi-100">
+                <div class="flex items-center justify-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <i class="fas fa-stethoscope text-xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-krishi-800">{% trans "AI Diagnosis" %}</h2>
+                </div>
+            </div>
+            
+            <!-- Diagnosis Content -->
+            <div class="p-8 space-y-6">
+                <!-- Unknown Disease Warning -->
+                {% if leaf_image.is_unknown_disease %}
+                <div class="mb-6 bg-gradient-to-r from-purple-50 to-indigo-50 border-2 border-purple-300 rounded-2xl p-6 shadow-lg" data-aos="fade-down">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                                <i class="fas fa-question-circle text-2xl text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold text-purple-800 mb-2 flex items-center">
+                                <i class="fas fa-exclamation-triangle mr-2 text-purple-600"></i>
+                                {% trans "Unknown Disease Pattern" %}
+                            </h4>
+                            <p class="text-purple-700 mb-3 leading-relaxed">
+                                {% trans "This leaf disease pattern is not clearly identified in our current dataset. The symptoms observed may be:" %}
+                            </p>
+                            <ul class="list-disc list-inside text-purple-600 space-y-1 mb-4 ml-2">
+                                <li>{% trans "A new or rare disease variant" %}</li>
+                                <li>{% trans "A combination of multiple diseases" %}</li>
+                                <li>{% trans "Environmental stress symptoms" %}</li>
+                                <li>{% trans "Nutrient deficiency mimicking disease" %}</li>
+                            </ul>
+                            <div class="bg-white rounded-xl p-4 border border-purple-200">
+                                <p class="text-purple-800 font-bold text-lg mb-2">
+                                    <i class="fas fa-user-md mr-2"></i>{% trans "Recommended Action:" %}
+                                </p>
+                                <p class="text-purple-700 mb-3">
+                                    {% trans "Please consult with an agricultural expert or plant pathologist for accurate diagnosis and treatment recommendations." %}
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="#expert-contact" class="inline-flex items-center bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-purple-600 hover:to-indigo-700 transition-all duration-300 shadow-md">
+                                        <i class="fas fa-phone mr-2"></i>{% trans "Contact Expert" %}
+                                    </a>
+                                    <a href="#upload-more" onclick="window.location.href='{% url "upload_image" %}'" class="inline-flex items-center bg-white text-purple-600 px-4 py-2 rounded-lg text-sm font-semibold border-2 border-purple-300 hover:bg-purple-50 transition-all duration-300">
+                                        <i class="fas fa-camera mr-2"></i>{% trans "Upload Another Image" %}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% elif leaf_image.requires_expert_consultation %}
+                <div class="mb-6 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-300 rounded-2xl p-5 shadow-lg" data-aos="fade-down">
+                    <div class="flex items-start space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-md text-xl text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-yellow-800 mb-2">
+                                {% trans "Expert Consultation Recommended" %}
+                            </h4>
+                            <p class="text-yellow-700 mb-3">
+                                {% trans "Our AI shows moderate confidence in this diagnosis. For best results and treatment planning, we recommend consulting with an agricultural expert to confirm the diagnosis." %}
+                            </p>
+                            <a href="#expert-contact" class="inline-flex items-center bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-yellow-600 hover:to-orange-600 transition-all duration-300">
+                                <i class="fas fa-phone-alt mr-2"></i>{% trans "Find Expert" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Status Display -->
+                <div class="relative p-8 rounded-2xl shadow-xl {% if leaf_image.result == 'Healthy' %}bg-gradient-to-br from-green-50 via-emerald-50 to-green-100 border-2 border-green-200{% else %}bg-gradient-to-br from-red-50 via-rose-50 to-red-100 border-2 border-red-200{% endif %}">
+                    <!-- Background decoration -->
+                    <div class="absolute top-4 right-4 opacity-10">
+                        <i class="fas fa-leaf text-6xl {% if leaf_image.result == 'Healthy' %}text-green-500{% else %}text-red-500{% endif %}"></i>
+                    </div>
+                    
+                    <div class="relative z-10 flex items-center space-x-6">
+                        <!-- Status Icon -->
+                        <div class="flex-shrink-0">
+                            <div class="w-20 h-20 rounded-2xl {% if leaf_image.result == 'Healthy' %}bg-gradient-to-br from-green-500 to-green-600{% else %}bg-gradient-to-br from-red-500 to-red-600{% endif %} text-white flex items-center justify-center text-3xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+                                {% if leaf_image.result == 'Healthy' %}
+                                    <i class="fas fa-check animate-pulse"></i>
+                                {% else %}
+                                    <i class="fas fa-exclamation-triangle animate-pulse"></i>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Status Info -->
+                        <div class="flex-1">
+                            <h3 class="text-3xl font-bold {% if leaf_image.result == 'Healthy' %}text-green-800{% else %}text-red-800{% endif %} mb-2">
+                                {{ leaf_image.result }}
+                            </h3>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center {% if leaf_image.result == 'Healthy' %}text-green-600{% else %}text-red-600{% endif %} font-semibold">
+                                    <i class="fas fa-chart-line mr-2"></i>
+                                    <span>{% trans "Confidence:" %} {{ leaf_image.confidence|floatformat:1 }}%</span>
+                                </div>
+                                <div class="px-4 py-2 rounded-full text-sm font-bold {% if leaf_image.confidence >= 90 %}bg-green-500 text-white{% elif leaf_image.confidence >= 80 %}bg-green-100 text-green-800{% elif leaf_image.confidence >= 60 %}bg-yellow-100 text-yellow-800{% else %}bg-red-100 text-red-800{% endif %}">
+                                    {% if leaf_image.confidence >= 90 %}
+                                        {% trans "Excellent" %}
+                                    {% elif leaf_image.confidence >= 80 %}
+                                        {% trans "High" %}
+                                    {% elif leaf_image.confidence >= 60 %}
+                                        {% trans "Moderate" %}
+                                    {% else %}
+                                        {% trans "Low" %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Confidence Meter -->
+                <div class="bg-krishi-25 rounded-2xl p-6 border border-krishi-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-bold text-krishi-800 flex items-center">
+                            <i class="fas fa-tachometer-alt mr-2 text-accent-500"></i>
+                            {% trans "Confidence Analysis" %}
+                        </h4>
+                        <div class="px-4 py-2 bg-white rounded-xl shadow-sm">
+                            <span class="text-lg font-bold text-krishi-800">{{ leaf_image.confidence|floatformat:1 }}%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="relative">
+                        <div class="w-full bg-gray-200 rounded-full h-6 overflow-hidden shadow-inner">
+                            <div class="confidence-bar h-6 rounded-full transition-all duration-2000 ease-out {% if leaf_image.confidence >= 80 %}bg-gradient-to-r from-green-400 via-green-500 to-green-600{% elif leaf_image.confidence >= 60 %}bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600{% else %}bg-gradient-to-r from-red-400 via-red-500 to-red-600{% endif %}" 
+                                 data-confidence="{{ leaf_image.confidence }}"></div>
+                        </div>
+                        
+                        <!-- Confidence scale markers -->
+                        <div class="flex justify-between text-xs text-krishi-600 mt-2">
+                            <span>0%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                            <span>75%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Confidence Interpretation -->
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="flex items-center space-x-2 p-2 bg-white rounded-lg">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <span class="text-krishi-600">{% trans "< 60% - Uncertain" %}</span>
+                        </div>
+                        <div class="flex items-center space-x-2 p-2 bg-white rounded-lg">
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <span class="text-krishi-600">{% trans "60-80% - Moderate" %}</span>
+                        </div>
+                        <div class="flex items-center space-x-2 p-2 bg-white rounded-lg">
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span class="text-krishi-600">{% trans "> 80% - High" %}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comprehensive Treatment Recommendations Card -->
+        {% if recommendation and recommendation.has_recommendation %}
+        <div class="bg-white rounded-3xl shadow-2xl border border-krishi-100 overflow-hidden" data-aos="fade-left" data-aos-delay="100">
+            <!-- Card Header -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-8 py-6 border-b border-blue-100">
+                <div class="flex items-center justify-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <i class="fas fa-prescription-bottle-alt text-xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-blue-800">
+                        <span class="font-hindi mr-2">{% trans "उपचार सुझाव" %}</span>
+                        <span class="text-lg font-normal text-blue-600">({% trans "Treatment Recommendations" %})</span>
+                    </h2>
+                </div>
+            </div>
+            
+            <!-- Disease Information Section -->
+            <div class="p-8 space-y-6">
+                <!-- Disease Names (Multi-language) -->
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl p-6 border border-purple-100">
+                    <h3 class="text-lg font-bold text-purple-800 mb-4 flex items-center">
+                        <i class="fas fa-language mr-2"></i>
+                        {% trans "Disease Name" %}
+                    </h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="text-xs text-gray-500 mb-1">English</div>
+                            <div class="font-semibold text-purple-800">{{ recommendation.disease_en }}</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="text-xs text-gray-500 mb-1">हिंदी</div>
+                            <div class="font-semibold text-purple-800 font-hindi">{{ recommendation.disease_hi }}</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="text-xs text-gray-500 mb-1">मराठी</div>
+                            <div class="font-semibold text-purple-800 font-hindi">{{ recommendation.disease_mr }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reasons & Symptoms -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Reasons -->
+                    <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-6 border border-orange-100">
+                        <h3 class="text-lg font-bold text-orange-800 mb-4 flex items-center">
+                            <i class="fas fa-exclamation-circle mr-2"></i>
+                            {% trans "Reasons of Disease" %}
+                        </h3>
+                        <p class="text-orange-800 leading-relaxed">{{ recommendation.reasons }}</p>
+                    </div>
+                    
+                    <!-- Symptoms -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-2xl p-6 border border-yellow-100">
+                        <h3 class="text-lg font-bold text-yellow-800 mb-4 flex items-center">
+                            <i class="fas fa-notes-medical mr-2"></i>
+                            {% trans "Symptoms" %}
+                        </h3>
+                        <p class="text-yellow-800 leading-relaxed">{{ recommendation.symptoms }}</p>
+                    </div>
+                </div>
+
+                <!-- Treatment Options -->
+                <div class="space-y-4">
+                    <!-- Chemical Treatment -->
+                    <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-6 border border-red-100 relative overflow-hidden">
+                        <div class="absolute top-4 right-4 opacity-5">
+                            <i class="fas fa-flask text-6xl text-red-500"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="text-lg font-bold text-red-800 mb-4 flex items-center">
+                                <i class="fas fa-flask mr-2"></i>
+                                {% trans "Chemical Pesticide" %}
+                            </h3>
+                            <div class="bg-white rounded-xl p-4 shadow-sm">
+                                <p class="text-red-800 font-medium leading-relaxed">{{ recommendation.chemical_pesticide }}</p>
+                            </div>
+                            <div class="mt-3 flex items-start bg-red-100 rounded-lg p-3">
+                                <i class="fas fa-info-circle text-red-600 mr-2 mt-1"></i>
+                                <p class="text-xs text-red-700">{% trans "⚠️ Use chemical pesticides responsibly. Follow dosage instructions carefully and wear protective equipment." %}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Organic Treatment (Recommended) -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-300 relative overflow-hidden">
+                        <div class="absolute top-2 right-2">
+                            <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">{% trans "✓ RECOMMENDED" %}</span>
+                        </div>
+                        <div class="absolute bottom-4 right-4 opacity-5">
+                            <i class="fas fa-leaf text-6xl text-green-500"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+                                <i class="fas fa-leaf mr-2"></i>
+                                {% trans "Organic / Natural Remedy" %}
+                            </h3>
+                            <div class="bg-white rounded-xl p-4 shadow-sm">
+                                <p class="text-green-800 font-medium leading-relaxed">{{ recommendation.organic_remedy }}</p>
+                            </div>
+                            <div class="mt-3 flex items-start bg-green-100 rounded-lg p-3">
+                                <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                <p class="text-xs text-green-700">{% trans "✓ Eco-friendly solution. Safe for environment, beneficial insects, and long-term soil health." %}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Long-term Solution -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border border-blue-100 relative overflow-hidden">
+                        <div class="absolute bottom-4 right-4 opacity-5">
+                            <i class="fas fa-seedling text-6xl text-blue-500"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="text-lg font-bold text-blue-800 mb-4 flex items-center">
+                                <i class="fas fa-seedling mr-2"></i>
+                                {% trans "Long-Term Prevention" %}
+                            </h3>
+                            <div class="bg-white rounded-xl p-4 shadow-sm">
+                                <p class="text-blue-800 font-medium leading-relaxed">{{ recommendation.long_term_solution }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-3 pt-4">
+                    <button onclick="copyTreatment()" class="flex items-center bg-blue-500 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-blue-600 transition-colors duration-300 shadow-md">
+                        <i class="fas fa-copy mr-2"></i>
+                        {% trans "Copy All Recommendations" %}
+                    </button>
+                    <button onclick="shareTreatment()" class="flex items-center bg-indigo-500 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-indigo-600 transition-colors duration-300 shadow-md">
+                        <i class="fas fa-share mr-2"></i>
+                        {% trans "Share" %}
+                    </button>
+                    <button onclick="printTreatment()" class="flex items-center bg-gray-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-gray-700 transition-colors duration-300 shadow-md">
+                        <i class="fas fa-print mr-2"></i>
+                        {% trans "Print" %}
+                    </button>
+                    <button onclick="downloadPDF()" class="flex items-center bg-green-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-green-700 transition-colors duration-300 shadow-md">
+                        <i class="fas fa-file-pdf mr-2"></i>
+                        {% trans "Download PDF" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Fallback Legacy Treatment Card -->
+        <div class="bg-white rounded-3xl shadow-2xl border border-krishi-100 overflow-hidden" data-aos="fade-left" data-aos-delay="100">
+            <!-- Card Header -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-8 py-6 border-b border-blue-100">
+                <div class="flex items-center justify-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <i class="fas fa-prescription-bottle-alt text-xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-blue-800">
+                        <span class="font-hindi mr-2">{% trans "उपचार सुझाव" %}</span>
+                        <span class="text-lg font-normal text-blue-600">({% trans "Treatment Recommendations" %})</span>
+                    </h2>
+                </div>
+            </div>
+            
+            <!-- Treatment Content -->
+            <div class="p-8">
+                <div class="bg-gradient-to-br from-blue-25 to-indigo-25 rounded-2xl p-6 border border-blue-100 relative overflow-hidden">
+                    <!-- Background decoration -->
+                    <div class="absolute top-4 right-4 opacity-5">
+                        <i class="fas fa-seedling text-6xl text-blue-500"></i>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <div class="prose prose-blue max-w-none">
+                            <p class="text-blue-800 leading-relaxed text-lg font-medium">
+                                {{ remedy }}
+                            </p>
+                        </div>
+                        
+                        <!-- Treatment Actions -->
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <button onclick="copyTreatment()" class="flex items-center bg-blue-500 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-blue-600 transition-colors duration-300">
+                                <i class="fas fa-copy mr-2"></i>
+                                {% trans "Copy Treatment" %}
+                            </button>
+                            <button onclick="shareTreatment()" class="flex items-center bg-indigo-500 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-indigo-600 transition-colors duration-300">
+                                <i class="fas fa-share mr-2"></i>
+                                {% trans "Share" %}
+                            </button>
+                            <button onclick="printTreatment()" class="flex items-center bg-gray-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-gray-700 transition-colors duration-300">
+                                <i class="fas fa-print mr-2"></i>
+                                {% trans "Print" %}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<!-- Enhanced Model Performance Info -->
+{% if model_accuracy > 0 %}
+<div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-indigo-100 border-2 border-indigo-200 rounded-3xl shadow-2xl mb-12 overflow-hidden" data-aos="fade-up">
+    <!-- Card Header -->
+    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-4">
+        <h3 class="text-xl font-bold text-white flex items-center">
+            <i class="fas fa-robot mr-3"></i>
+            <span class="font-hindi mr-2">{% trans "AI मॉडल प्रदर्शन" %}</span>
+            <span class="text-sm font-normal opacity-80">({% trans "Model Performance" %})</span>
+        </h3>
+    </div>
+    
+    <!-- Performance Content -->
+    <div class="p-8">
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Accuracy Metric -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-bullseye text-2xl text-white"></i>
+                </div>
+                <h4 class="text-2xl font-bold text-green-800 mb-2">{{ model_accuracy|floatformat:1 }}%</h4>
+                <p class="text-green-600 font-medium">{% trans "Model Accuracy" %}</p>
+            </div>
+            
+            <!-- Updates Count -->
+            {% if total_updates > 0 %}
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-sync-alt text-2xl text-white"></i>
+                </div>
+                <h4 class="text-2xl font-bold text-blue-800 mb-2">{{ total_updates }}</h4>
+                <p class="text-blue-600 font-medium">{% trans "Training Updates" %}</p>
+            </div>
+            {% endif %}
+            
+            <!-- Status -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-heart text-2xl text-white animate-pulse"></i>
+                </div>
+                <h4 class="text-lg font-bold text-purple-800 mb-2">{% trans "Active" %}</h4>
+                <p class="text-purple-600 font-medium">{% trans "Model Status" %}</p>
+            </div>
+        </div>
+        
+        <!-- Action Button -->
+        <div class="mt-8 text-center">
+            <a href="{% url 'model_status' %}" class="inline-flex items-center bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                <i class="fas fa-chart-bar mr-3 text-lg"></i>
+                <span>{% trans "View Detailed Analytics" %}</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+<!-- Enhanced User Feedback Section -->
+<div class="bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 border-2 border-orange-200 rounded-3xl shadow-2xl mb-12 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+    <!-- Card Header -->
+    <div class="bg-gradient-to-r from-orange-500 to-amber-600 px-8 py-4">
+        <h3 class="text-xl font-bold text-white flex items-center">
+            <i class="fas fa-thumbs-up mr-3"></i>
+            <span class="font-hindi mr-2">{% trans "सुधार में सहायता करें" %}</span>
+            <span class="text-sm font-normal opacity-80">({% trans "Help Us Improve" %})</span>
+        </h3>
+    </div>
+    
+    <!-- Feedback Content -->
+    <div class="p-8">
+        <div class="grid lg:grid-cols-3 gap-8 items-center">
+            <!-- Feedback Message -->
+            <div class="lg:col-span-2">
+                <div class="space-y-4">
+                    <p class="text-orange-800 text-lg leading-relaxed font-medium">
+                        {% trans "Your valuable feedback helps our AI learn and become more accurate for farmers across India." %}
+                    </p>
+                    <div class="flex items-start space-x-3 text-orange-700">
+                        <i class="fas fa-question-circle mt-1 text-orange-500"></i>
+                        <p class="text-base">
+                            {% trans "Was this prediction helpful for your crop management? Share your experience to improve KrishiMitra for everyone!" %}
+                        </p>
+                    </div>
+                    
+                    <!-- Benefits -->
+                    <div class="grid sm:grid-cols-2 gap-4 mt-6">
+                        <div class="flex items-center space-x-3 p-3 bg-white bg-opacity-70 rounded-xl">
+                            <i class="fas fa-brain text-orange-500"></i>
+                            <span class="text-orange-700 text-sm">{% trans "Improves AI accuracy" %}</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-white bg-opacity-70 rounded-xl">
+                            <i class="fas fa-users text-orange-500"></i>
+                            <span class="text-orange-700 text-sm">{% trans "Helps other farmers" %}</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-white bg-opacity-70 rounded-xl">
+                            <i class="fas fa-seedling text-orange-500"></i>
+                            <span class="text-orange-700 text-sm">{% trans "Better crop health" %}</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-white bg-opacity-70 rounded-xl">
+                            <i class="fas fa-heart text-orange-500"></i>
+                            <span class="text-orange-700 text-sm">{% trans "Community support" %}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feedback Actions -->
+            <div class="text-center">
+                <div class="bg-white bg-opacity-80 rounded-2xl p-6 shadow-lg">
+                    <div class="w-20 h-20 bg-gradient-to-br from-orange-400 to-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-comment-dots text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-orange-800 mb-4">{% trans "Share Feedback" %}</h4>
+                    
+                    <!-- Feedback Button -->
+                    <a href="{% url 'user_feedback' pk=leaf_image.pk %}" 
+                       class="w-full bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-heart mr-3"></i>
+                        <span>{% trans "Provide Feedback" %}</span>
+                    </a>
+                    
+                    <!-- Quick Rating -->
+                    <div class="text-xs text-orange-600 mb-2">{% trans "Quick rating:" %}</div>
+                    <div class="flex justify-center space-x-2">
+                        <button onclick="quickRating(5)" class="text-2xl text-gray-300 hover:text-yellow-400 transition-colors duration-200">⭐</button>
+                        <button onclick="quickRating(4)" class="text-2xl text-gray-300 hover:text-yellow-400 transition-colors duration-200">⭐</button>
+                        <button onclick="quickRating(3)" class="text-2xl text-gray-300 hover:text-yellow-400 transition-colors duration-200">⭐</button>
+                        <button onclick="quickRating(2)" class="text-2xl text-gray-300 hover:text-yellow-400 transition-colors duration-200">⭐</button>
+                        <button onclick="quickRating(1)" class="text-2xl text-gray-300 hover:text-yellow-400 transition-colors duration-200">⭐</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Enhanced Action Buttons Grid -->
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12" data-aos="fade-up" data-aos-delay="200">
+    <!-- Analyze Another -->
+    <a href="{% url 'upload_image' %}" 
+       class="group bg-gradient-to-br from-krishi-500 via-krishi-600 to-krishi-700 hover:from-krishi-600 hover:via-krishi-700 hover:to-krishi-800 text-white font-bold py-6 px-6 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-xl hover:shadow-2xl flex flex-col items-center justify-center text-center relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute inset-0 bg-gradient-to-br from-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+        <div class="relative z-10">
+            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-camera text-2xl"></i>
+            </div>
+            <span class="text-lg font-semibold">{% trans "Analyze Another" %}</span>
+            <p class="text-sm opacity-80 mt-1">{% trans "Upload new image" %}</p>
+        </div>
+    </a>
+    
+    <!-- Model Status -->
+    <a href="{% url 'model_status' %}" 
+       class="group bg-gradient-to-br from-blue-500 via-indigo-600 to-blue-700 hover:from-blue-600 hover:via-indigo-700 hover:to-blue-800 text-white font-bold py-6 px-6 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-xl hover:shadow-2xl flex flex-col items-center justify-center text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+        <div class="relative z-10">
+            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-chart-bar text-2xl"></i>
+            </div>
+            <span class="text-lg font-semibold">{% trans "Model Status" %}</span>
+            <p class="text-sm opacity-80 mt-1">{% trans "View analytics" %}</p>
+        </div>
+    </a>
+    
+    <!-- Admin Dashboard -->
+    <a href="/admin-dashboard/" 
+       class="group bg-gradient-to-br from-purple-500 via-purple-600 to-indigo-700 hover:from-purple-600 hover:via-purple-700 hover:to-indigo-800 text-white font-bold py-6 px-6 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-xl hover:shadow-2xl flex flex-col items-center justify-center text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+        <div class="relative z-10">
+            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-tachometer-alt text-2xl"></i>
+            </div>
+            <span class="text-lg font-semibold">{% trans "Dashboard" %}</span>
+            <p class="text-sm opacity-80 mt-1">{% trans "Admin panel" %}</p>
+        </div>
+    </a>
+    
+    <!-- Print Report -->
+    <button onclick="window.print()" 
+            class="group bg-gradient-to-br from-gray-500 via-gray-600 to-gray-700 hover:from-gray-600 hover:via-gray-700 hover:to-gray-800 text-white font-bold py-6 px-6 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-xl hover:shadow-2xl flex flex-col items-center justify-center text-center relative overflow-hidden no-print">
+        <div class="absolute inset-0 bg-gradient-to-br from-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+        <div class="relative z-10">
+            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-print text-2xl"></i>
+            </div>
+            <span class="text-lg font-semibold">{% trans "Print Report" %}</span>
+            <p class="text-sm opacity-80 mt-1">{% trans "Save as PDF" %}</p>
+        </div>
+    </button>
+</div>
+
+<!-- Expert Contact Section (for unknown/uncertain diseases) -->
+{% if leaf_image.is_unknown_disease or leaf_image.requires_expert_consultation %}
+<div id="expert-contact" class="bg-white rounded-3xl shadow-2xl border border-purple-200 overflow-hidden mb-8" data-aos="fade-up">
+    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 px-8 py-6">
+        <h3 class="text-2xl font-bold text-white flex items-center">
+            <i class="fas fa-user-tie mr-3"></i>
+            {% trans "Agricultural Expert Consultation" %}
+        </h3>
+        <p class="text-purple-100 mt-2">
+            {% trans "Get professional help for accurate diagnosis and treatment" %}
+        </p>
+    </div>
+    
+    <div class="p-8">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <!-- Government Extension Services -->
+            <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-200">
+                <div class="flex items-start space-x-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-building text-2xl text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-green-800 mb-2">{% trans "Government Extension Services" %}</h4>
+                        <p class="text-green-700 text-sm mb-3">{% trans "Free agricultural advisory services in your area" %}</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center text-green-600">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span>{% trans "Kisan Call Center:" %} <strong>1800-180-1551</strong></span>
+                            </div>
+                            <div class="flex items-center text-green-600">
+                                <i class="fas fa-globe mr-2"></i>
+                                <a href="https://farmer.gov.in" target="_blank" class="underline hover:text-green-800">farmer.gov.in</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plant Pathology Labs -->
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200">
+                <div class="flex items-start space-x-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-flask text-2xl text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-blue-800 mb-2">{% trans "Plant Pathology Labs" %}</h4>
+                        <p class="text-blue-700 text-sm mb-3">{% trans "Professional disease diagnosis and testing" %}</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center text-blue-600">
+                                <i class="fas fa-university mr-2"></i>
+                                <span>{% trans "Visit nearest Agricultural University" %}</span>
+                            </div>
+                            <div class="flex items-center text-blue-600">
+                                <i class="fas fa-microscope mr-2"></i>
+                                <span>{% trans "Lab testing available" %}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- What to Prepare -->
+        <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-6 border border-purple-200">
+            <h4 class="text-lg font-bold text-purple-800 mb-4 flex items-center">
+                <i class="fas fa-clipboard-list mr-2"></i>
+                {% trans "Information to Prepare for Expert Consultation:" %}
+            </h4>
+            <div class="grid md:grid-cols-2 gap-4">
+                <ul class="space-y-2 text-purple-700">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "Crop type and variety planted" %}</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "When symptoms first appeared" %}</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "Weather conditions in recent weeks" %}</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "Recent fertilizer/pesticide applications" %}</span>
+                    </li>
+                </ul>
+                <ul class="space-y-2 text-purple-700">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "Irrigation practices" %}</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "Affected area size (percentage)" %}</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "Photos of affected and healthy plants" %}</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-purple-500 mr-2 mt-1"></i>
+                        <span>{% trans "This AI analysis report" %}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="mt-6 flex flex-wrap gap-3 justify-center">
+            <button onclick="window.print()" class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-indigo-700 transition-all duration-300 shadow-lg">
+                <i class="fas fa-print mr-2"></i>{% trans "Print This Report" %}
+            </button>
+            <button onclick="downloadImage()" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-700 transition-all duration-300 shadow-lg">
+                <i class="fas fa-download mr-2"></i>{% trans "Download Images" %}
+            </button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Enhanced Disclaimer -->
+<div class="bg-gradient-to-br from-yellow-50 via-amber-50 to-yellow-100 border-2 border-yellow-200 rounded-3xl shadow-2xl mb-8 overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-yellow-500 to-amber-600 px-8 py-4">
+        <h4 class="text-lg font-bold text-white flex items-center">
+            <i class="fas fa-exclamation-triangle mr-3"></i>
+            <span class="font-hindi mr-2">{% trans "महत्वपूर्ण सूचना" %}</span>
+            <span class="text-sm font-normal opacity-80">({% trans "Important Notice" %})</span>
+        </h4>
+    </div>
+    
+    <!-- Content -->
+    <div class="p-8">
+        <div class="space-y-6">
+            <!-- Main disclaimer -->
+            <div class="bg-white bg-opacity-70 rounded-2xl p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-yellow-800 mb-3">{% trans "Medical Disclaimer" %}</h5>
+                        <p class="text-yellow-700 leading-relaxed">
+                            <strong>{% trans "Disclaimer:" %}</strong> {% trans "KrishiMitra provides AI-powered analysis for reference and educational purposes only. For critical agricultural decisions affecting your livelihood, please consult with qualified plant pathologists, agricultural extension officers, or local farming experts." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Professional consultation -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white bg-opacity-70 rounded-xl p-4 text-center">
+                    <i class="fas fa-user-md text-2xl text-yellow-600 mb-3"></i>
+                    <h6 class="font-semibold text-yellow-800 mb-2">{% trans "Plant Pathologists" %}</h6>
+                    <p class="text-xs text-yellow-700">{% trans "For disease diagnosis" %}</p>
+                </div>
+                <div class="bg-white bg-opacity-70 rounded-xl p-4 text-center">
+                    <i class="fas fa-seedling text-2xl text-yellow-600 mb-3"></i>
+                    <h6 class="font-semibold text-yellow-800 mb-2">{% trans "Agricultural Experts" %}</h6>
+                    <p class="text-xs text-yellow-700">{% trans "For farming advice" %}</p>
+                </div>
+                <div class="bg-white bg-opacity-70 rounded-xl p-4 text-center">
+                    <i class="fas fa-users text-2xl text-yellow-600 mb-3"></i>
+                    <h6 class="font-semibold text-yellow-800 mb-2">{% trans "Extension Officers" %}</h6>
+                    <p class="text-xs text-yellow-700">{% trans "For local support" %}</p>
+                </div>
+            </div>
+            
+            <!-- Purpose statement -->
+            <div class="text-center p-4 bg-yellow-100 bg-opacity-50 rounded-xl">
+                <p class="text-sm text-yellow-700 font-medium">
+                    <i class="fas fa-lightbulb mr-2 text-yellow-600"></i>
+                    {% trans "This tool is designed to assist, not replace, professional agricultural expertise." %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Image Modal for Full View -->
+<div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="relative max-w-6xl max-h-full">
+        <!-- Modal Content -->
+        <div class="relative bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-krishi-600 to-accent-600 px-6 py-4 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-white">{% trans "Image Analysis View" %}</h3>
+                <button onclick="closeImageModal()" class="text-white hover:text-krishi-200 text-2xl transition-colors duration-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Image Container -->
+            <div class="p-6 bg-gradient-to-br from-krishi-25 to-accent-25">
+                <img id="modalImage" src="" alt="{% trans 'Full size leaf image' %}" class="max-w-full max-h-[70vh] object-contain rounded-xl shadow-lg mx-auto">
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="bg-gray-50 px-6 py-4 flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    {% trans "Analysis Date:" %} {{ leaf_image.created_at|date:"M d, Y H:i" }}
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="downloadImage()" class="bg-krishi-500 hover:bg-krishi-600 text-white px-4 py-2 rounded-lg text-sm transition-colors duration-300">
+                        <i class="fas fa-download mr-2"></i>{% trans "Download" %}
+                    </button>
+                    <button onclick="shareImage()" class="bg-accent-500 hover:bg-accent-600 text-white px-4 py-2 rounded-lg text-sm transition-colors duration-300">
+                        <i class="fas fa-share mr-2"></i>{% trans "Share" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation arrows for future multiple images -->
+        <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
+            <i class="fas fa-chevron-left text-xl"></i>
+        </button>
+        <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
+            <i class="fas fa-chevron-right text-xl"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Enhanced Styles and JavaScript -->
+<style>
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg);
+    }
+    33% { 
+        transform: translateY(-10px) rotate(5deg);
+    }
+    66% { 
+        transform: translateY(5px) rotate(-3deg);
+    }
+}
+
+@keyframes fill-bar {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+}
+
+.border-3 {
+    border-width: 3px;
+}
+
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.font-hindi {
+    font-family: 'Noto Sans Devanagari', 'Hindi UI', 'Devanagari Sangam MN', sans-serif;
+}
+
+.prose {
+    line-height: 1.7;
+}
+
+.prose p {
+    margin-bottom: 1em;
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: white !important; }
+    .shadow-xl, .shadow-lg { box-shadow: none !important; }
+    .gradient { background: white !important; }
+    
+    /* Print-specific styles */
+    .bg-gradient-to-r, .bg-gradient-to-br { 
+        background: white !important; 
+        border: 1px solid #ddd !important;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #22c55e;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #16a34a;
+}
+</style>
+
+<script>
+// Image View Switching Functions
+function switchView(viewType) {
+    // Hide all views
+    document.querySelectorAll('.image-view-container').forEach(view => {
+        view.classList.add('hidden');
+    });
+    
+    // Reset all button styles
+    document.querySelectorAll('.view-toggle-btn').forEach(btn => {
+        btn.classList.remove('bg-krishi-500', 'text-white');
+        btn.classList.add('bg-white', 'text-krishi-600');
+    });
+    
+    // Show selected view and highlight button
+    const viewElement = document.getElementById('view-' + viewType);
+    const buttonElement = document.getElementById('btn-' + viewType);
+    
+    if (viewElement) {
+        viewElement.classList.remove('hidden');
+    }
+    
+    if (buttonElement) {
+        buttonElement.classList.remove('bg-white', 'text-krishi-600');
+        buttonElement.classList.add('bg-krishi-500', 'text-white');
+    }
+}
+
+// Enhanced Image Modal Functions
+function openImageModal(imageUrl) {
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    
+    if (modal && modalImage) {
+        // Use provided URL or get from current visible image
+        if (!imageUrl) {
+            const visibleImage = document.querySelector('.image-view-container:not(.hidden) img');
+            imageUrl = visibleImage ? visibleImage.src : '';
+        }
+        
+        if (imageUrl) {
+            modalImage.src = imageUrl;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            
+            // Add entrance animation
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modalImage.style.transform = 'scale(1)';
+            }, 10);
+        }
+    }
+}
+
+function closeImageModal() {
+    const modal = document.getElementById('imageModal');
+    if (modal) {
+        modal.style.opacity = '0';
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }, 200);
+    }
+}
+
+// Enhanced Action Functions
+function downloadImage() {
+    // Get the currently visible image
+    const visibleImage = document.querySelector('.image-view-container:not(.hidden) img');
+    const imageUrl = visibleImage ? visibleImage.src : null;
+    
+    if (imageUrl) {
+        const link = document.createElement('a');
+        link.href = imageUrl;
+        
+        // Determine filename based on view type
+        let filename = 'krishi-mitra-analysis-{{ leaf_image.id }}';
+        if (imageUrl.includes('zoomed')) {
+            filename += '-zoomed';
+        } else if (imageUrl.includes('annotated')) {
+            filename += '-annotated';
+        }
+        link.download = filename + '.jpg';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        showToast('{% trans "Image downloaded successfully!" %}', 'success');
+    }
+}
+
+function shareImage() {
+    if (navigator.share) {
+        const imageUrl = document.querySelector('img[alt*="leaf image"], img[alt*="{% trans "Uploaded leaf image" %}"]')?.src;
+        navigator.share({
+            title: 'KrishiMitra Analysis Results',
+            text: 'Check out my crop health analysis from KrishiMitra: {{ leaf_image.result }} ({{ leaf_image.confidence|floatformat:1 }}% confidence)',
+            url: window.location.href
+        }).then(() => {
+            showToast('{% trans "Shared successfully!" %}', 'success');
+        }).catch(() => {
+            copyToClipboard();
+        });
+    } else {
+        copyToClipboard();
+    }
+}
+
+function copyTreatment() {
+    const treatmentText = `{{ remedy|escapejs }}`;
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(treatmentText).then(() => {
+            showToast('{% trans "Treatment copied to clipboard!" %}', 'success');
+        });
+    } else {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = treatmentText;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showToast('{% trans "Treatment copied to clipboard!" %}', 'success');
+    }
+}
+
+function shareTreatment() {
+    const treatmentText = `{{ remedy|escapejs }}`;
+    if (navigator.share) {
+        navigator.share({
+            title: 'KrishiMitra Treatment Recommendation',
+            text: treatmentText
+        }).then(() => {
+            showToast('{% trans "Treatment shared successfully!" %}', 'success');
+        });
+    } else {
+        copyTreatment();
+    }
+}
+
+function printTreatment() {
+    const printContent = `
+        <div style="padding: 20px; font-family: Arial, sans-serif;">
+            <h1 style="color: #22c55e;">KrishiMitra - Treatment Recommendation</h1>
+            <h2>Diagnosis: {{ leaf_image.result }}</h2>
+            <p><strong>Confidence:</strong> {{ leaf_image.confidence|floatformat:1 }}%</p>
+            <h3>Treatment:</h3>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                {{ remedy|escapejs }}
+            </div>
+            <p><small>Generated on {{ leaf_image.created_at|date:"M d, Y H:i" }}</small></p>
+        </div>
+    `;
+    
+    const printWindow = window.open('', '_blank');
+    printWindow.document.write(printContent);
+    printWindow.document.close();
+    printWindow.print();
+}
+
+function copyToClipboard() {
+    const text = `KrishiMitra Analysis: {{ leaf_image.result }} ({{ leaf_image.confidence|floatformat:1 }}% confidence). Check it out: ${window.location.href}`;
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+            showToast('{% trans "Link copied to clipboard!" %}', 'info');
+        });
+    }
+}
+
+// Toast Notification System
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-xl shadow-2xl transform translate-x-full transition-all duration-500 ${getToastClasses(type)}`;
+    toast.innerHTML = `
+        <div class="flex items-center space-x-3">
+            <div class="flex-shrink-0">
+                <i class="${getToastIcon(type)} text-lg"></i>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium">${message}</p>
+            </div>
+            <button onclick="this.parentElement.parentElement.remove()" class="flex-shrink-0 text-lg hover:opacity-70">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    // Animate in
+    setTimeout(() => {
+        toast.classList.remove('translate-x-full');
+    }, 100);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        toast.classList.add('translate-x-full');
+        setTimeout(() => toast.remove(), 500);
+    }, 5000);
+}
+
+function getToastClasses(type) {
+    const classes = {
+        success: 'bg-green-500 text-white',
+        error: 'bg-red-500 text-white',
+        info: 'bg-blue-500 text-white',
+        warning: 'bg-yellow-500 text-white'
+    };
+    return classes[type] || classes.info;
+}
+
+function getToastIcon(type) {
+    const icons = {
+        success: 'fas fa-check-circle',
+        error: 'fas fa-exclamation-circle',
+        info: 'fas fa-info-circle',
+        warning: 'fas fa-exclamation-triangle'
+    };
+    return icons[type] || icons.info;
+}
+
+// Event Listeners
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize confidence bar animation
+    const confidenceBar = document.querySelector('.confidence-bar');
+    if (confidenceBar) {
+        const confidence = confidenceBar.getAttribute('data-confidence');
+        setTimeout(() => {
+            confidenceBar.style.width = confidence + '%';
+        }, 500);
+    }
+    
+    // Initialize AOS animations if available
+    if (typeof AOS !== 'undefined') {
+        AOS.refresh();
+    }
+    
+    // Add smooth animations on page load for non-AOS elements
+    const cards = document.querySelectorAll('.rounded-2xl, .rounded-3xl');
+    cards.forEach((card, index) => {
+        if (!card.hasAttribute('data-aos')) {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        }
+    });
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeImageModal();
+        }
+        if (e.ctrlKey || e.metaKey) {
+            switch(e.key) {
+                case 'p':
+                    e.preventDefault();
+                    window.print();
+                    break;
+                case 's':
+                    e.preventDefault();
+                    shareImage();
+                    break;
+                case 'd':
+                    e.preventDefault();
+                    downloadImage();
+                    break;
+            }
+        }
+    });
+});
+
+// Modal event listeners
+const imageModal = document.getElementById('imageModal');
+if (imageModal) {
+    // Close modal on background click
+    imageModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeImageModal();
+        }
+    });
+    
+    // Style the modal
+    imageModal.style.transition = 'opacity 0.2s ease-out';
+    imageModal.style.opacity = '0';
+    
+    const modalImage = document.getElementById('modalImage');
+    if (modalImage) {
+        modalImage.style.transition = 'transform 0.2s ease-out';
+        modalImage.style.transform = 'scale(0.9)';
+    }
+}
+
+// Quick Rating Function
+function quickRating(stars) {
+    // Highlight stars
+    const starButtons = document.querySelectorAll('[onclick*="quickRating"]');
+    starButtons.forEach((button, index) => {
+        if (index >= starButtons.length - stars) {
+            button.classList.add('text-yellow-400');
+            button.classList.remove('text-gray-300');
+        } else {
+            button.classList.add('text-gray-300');
+            button.classList.remove('text-yellow-400');
+        }
+    });
+    
+    // Show thank you message
+    setTimeout(() => {
+        showToast(`{% trans "Thank you for rating! (" %}${stars} ${'⭐'.repeat(stars)})`, 'success');
+        
+        // Optional: Send rating to server
+        // You can implement an AJAX call here to save the rating
+        // fetch('/api/quick-rating/', {
+        //     method: 'POST',
+        //     headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+        //     body: JSON.stringify({ rating: stars, image_id: {{ leaf_image.pk }} })
+        // });
+    }, 200);
+}
+
+// Utility function to get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Add loading states for buttons
+function addLoadingState(button, text = '{% trans "Loading..." %}') {
+    const originalContent = button.innerHTML;
+    button.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i>${text}`;
+    button.disabled = true;
+    
+    return function() {
+        button.innerHTML = originalContent;
+        button.disabled = false;
+    };
+}
+
+// Enhanced page visibility API for performance
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+        // Pause any animations when page is not visible
+        document.querySelectorAll('.animate-pulse').forEach(el => {
+            el.style.animationPlayState = 'paused';
+        });
+    } else {
+        // Resume animations when page becomes visible
+        document.querySelectorAll('.animate-pulse').forEach(el => {
+            el.style.animationPlayState = 'running';
+        });
+    }
+});
+</script>
+{% endblock %}
